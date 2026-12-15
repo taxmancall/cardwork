@@ -198,6 +198,24 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
 .tl-d{font-size:13px;line-height:1.75;color:var(--gray700)}
 .tl-d .btn-opt{text-decoration:none;padding:3px 12px;font-size:12px;display:inline-block;margin:2px 4px 2px 0}
 .tl-end{margin:10px 0 0 4px;padding:10px 14px;border-radius:8px;background:var(--amber-lt);color:#92400e;font-size:13px;font-weight:500}
+
+/* 작업 순서: 왼쪽 → 오른쪽 흐름 */
+.flow{display:flex;gap:0;align-items:stretch;overflow-x:auto;padding:4px 2px 10px}
+.fs{flex:1 0 128px;min-width:128px;max-width:190px;background:#fff;border:1.5px solid var(--blue-lt);border-radius:10px;padding:10px 10px 9px;position:relative;margin-right:22px;display:flex;flex-direction:column}
+.fs:after{content:"›";position:absolute;right:-18px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:700;color:var(--blue)}
+.fs:last-child{margin-right:0}.fs:last-child:after{display:none}
+.fs.m{border-color:var(--blue)}
+.fs.end{background:var(--amber-lt);border-color:var(--amber)}
+.fs-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.fs-n{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.fs.o .fs-n{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.fs.end .fs-n{background:var(--amber)}
+.fs-tag{font-size:10px;font-weight:600;border-radius:9px;padding:1px 7px}
+.fs.m .fs-tag{background:var(--blue);color:#fff}.fs.o .fs-tag{background:var(--blue-lt);color:var(--blue)}.fs.end .fs-tag{background:var(--amber);color:#fff}
+.fs-t{font-weight:600;color:var(--navy);font-size:13px;line-height:1.35;margin-bottom:4px}
+.fs-d{font-size:11.5px;line-height:1.5;color:var(--gray500);flex:1}
+.fs a.fb{display:block;text-align:center;text-decoration:none;margin-top:6px;padding:5px 6px;border-radius:7px;font-size:11.5px;font-weight:600;background:var(--blue);color:#fff}
+.fs a.fb.s{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
 </style>
 </head>
 <body>
@@ -210,10 +228,45 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.9 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.10 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
+
+  <!-- 작업 순서: 왼쪽 → 오른쪽 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon green">📋</div>
+      <div style="flex:1">
+        <div class="card-title">작업 순서 — 왼쪽에서 오른쪽으로</div>
+        <div class="card-sub">매월 16일에는 1 → 4 → 5 → 6 → 7 · 2·3번은 PC마다 처음 한 번 · 자세한 순서는 맨 아래 칸</div>
+      </div>
+    </div>
+    <div class="card-body" style="padding:12px 14px 6px">
+      <div class="flow">
+        <div class="fs m"><div class="fs-h"><div class="fs-n">1</div><span class="fs-tag">매월</span></div>
+          <div class="fs-t">위하고 로그인</div><div class="fs-d">크롬 새 탭에서 로그인</div>
+          <a class="fb" href="https://www.wehago.com/" target="_blank" rel="noopener">↗ 위하고 열기</a></div>
+        <div class="fs o"><div class="fs-h"><div class="fs-n">2</div><span class="fs-tag">처음 한 번</span></div>
+          <div class="fs-t">파이썬 설치</div><div class="fs-d">실행 → 맨 아래 "Add python.exe to PATH" 체크 → Install Now</div>
+          <a class="fb" href="https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe">⬇ 설치 파일 받기</a>
+          <a class="fb s" href="https://www.python.org/downloads/" target="_blank" rel="noopener">↗ 파이썬 홈페이지</a></div>
+        <div class="fs o"><div class="fs-h"><div class="fs-n">3</div><span class="fs-tag">처음 한 번</span></div>
+          <div class="fs-t">업로드 도우미 설치</div><div class="fs-d">압축 풀기 → 1_설치.bat 실행</div>
+          <a class="fb" href="dl-7c41e9b2/wehago-upload-helper-v0.2.zip" download="위하고업로드 도우미_v0.2.zip">⬇ 도우미 받기</a></div>
+        <div class="fs m"><div class="fs-h"><div class="fs-n">4</div><span class="fs-tag">매월</span></div>
+          <div class="fs-t">엑셀 저장된 폴더 지정</div><div class="fs-d">TP에서 받은 전월 카드 엑셀 폴더 선택 · 작업 월 확인</div></div>
+        <div class="fs m"><div class="fs-h"><div class="fs-n">5</div><span class="fs-tag">매월</span></div>
+          <div class="fs-t">회사 상황표 올리기</div><div class="fs-d">엑셀 불러오기 · 노란 줄(신규 업체) 채우기</div></div>
+        <div class="fs m"><div class="fs-h"><div class="fs-n">6</div><span class="fs-tag">매월</span></div>
+          <div class="fs-t">일괄 변환</div><div class="fs-d">검증 "일치" 확인 → 폴더 저장 → 확인필요 검토</div></div>
+        <div class="fs m"><div class="fs-h"><div class="fs-n">7</div><span class="fs-tag">매월</span></div>
+          <div class="fs-t">위하고 업로드</div><div class="fs-d">도우미의 3_업로드.bat 실행 → 6번 폴더 지정 → "확정가능"까지 자동</div></div>
+        <div class="fs end"><div class="fs-h"><div class="fs-n">✓</div><span class="fs-tag">직원</span></div>
+          <div class="fs-t">확인 후 전표 전송</div><div class="fs-d">매입(공제)·일반(불공제) 건수 대조 후 직접 전송</div></div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODE -->
   <div class="btn-group" style="margin-bottom:1.25rem">
@@ -223,42 +276,6 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
 
   <!-- ===================== 일괄 모드 ===================== -->
   <div id="batch">
-    <div class="card">
-      <div class="card-header" style="cursor:pointer" onclick="var b=document.getElementById('guideBody');b.classList.toggle('hidden')">
-        <div class="card-header-icon green">📋</div>
-        <div style="flex:1">
-          <div class="card-title">작업 순서 안내</div>
-          <div class="card-sub">1 위하고 로그인 → 2 파이썬 → 3 도우미 설치 → 4 폴더 지정 → 5 상황표 → 6 일괄 변환 → 7 위하고 업로드 · 눌러서 접기/펴기</div>
-        </div>
-      </div>
-      <div class="card-body" id="guideBody">
-        <div class="tl">
-          <div class="tl-i"><div class="tl-n">1</div>
-            <div class="tl-t">위하고 로그인 <span class="tl-tag m">매월</span></div>
-            <div class="tl-d"><a class="btn-opt" href="https://www.wehago.com/" target="_blank" rel="noopener">↗ 위하고 열기</a> 크롬 새 탭에서 위하고에 로그인합니다.</div></div>
-          <div class="tl-i once"><div class="tl-n">2</div>
-            <div class="tl-t">파이썬 설치 <span class="tl-tag o">처음 한 번</span></div>
-            <div class="tl-d"><a class="btn-opt" href="https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe">⬇ 파이썬 설치 파일 받기</a><a class="btn-opt" href="https://www.python.org/downloads/" target="_blank" rel="noopener">↗ 파이썬 홈페이지</a><br>받은 파일 실행 → 맨 아래 "Add python.exe to PATH" 체크 → Install Now.</div></div>
-          <div class="tl-i once"><div class="tl-n">3</div>
-            <div class="tl-t">업로드 도우미 설치 <span class="tl-tag o">처음 한 번</span></div>
-            <div class="tl-d"><a class="btn-opt" href="dl-7c41e9b2/wehago-upload-helper-v0.2.zip" download="위하고업로드 도우미_v0.2.zip">⬇ 업로드 도우미 받기</a><br>ZIP을 오른쪽 버튼 → 압축 풀기 → 폴더 안의 1_설치.bat 실행.</div></div>
-          <div class="tl-i"><div class="tl-n">4</div>
-            <div class="tl-t">엑셀 저장된 폴더 지정 <span class="tl-tag m">매월</span></div>
-            <div class="tl-d">TP에서 전월 사업용신용카드 엑셀을 받아 둔 폴더를 "폴더 선택"으로 고르고 작업 월을 확인합니다.</div></div>
-          <div class="tl-i"><div class="tl-n">5</div>
-            <div class="tl-t">회사 상황표 올리기 <span class="tl-tag m">매월</span></div>
-            <div class="tl-d">"엑셀 불러오기"로 회사상황표.xlsx를 읽습니다. 노란 줄(신규 업체)은 사업자번호·위하고 상호·과세유형·직원·차량을 채웁니다.</div></div>
-          <div class="tl-i"><div class="tl-n">6</div>
-            <div class="tl-t">일괄 변환 <span class="tl-tag m">매월</span></div>
-            <div class="tl-d">"일괄 변환" → 검증이 전부 "일치"인지 확인 → ZIP 또는 PC 폴더로 저장. 전체요약 엑셀의 [확인필요] 시트를 검토합니다.</div></div>
-          <div class="tl-i"><div class="tl-n">7</div>
-            <div class="tl-t">위하고 업로드 (업로드 도우미 실행) <span class="tl-tag m">매월</span></div>
-            <div class="tl-d">도우미 폴더의 3_업로드.bat 실행 → 6번에서 저장한 폴더 경로 붙여넣기 → 새로 열린 전용 크롬 창에서 위하고 로그인 → 업체별·카드별 자동 업로드. 전표상태 "확정가능"에서 멈춥니다.</div></div>
-        </div>
-        <div class="tl-end">마지막은 직원이 직접 — 위하고에서 매입(공제)·일반(불공제) 건수를 체크표와 대조하고 <b>전표 전송</b>합니다.</div>
-        <div style="font-size:12px;color:var(--gray400);margin:10px 0 0 4px;line-height:1.7">※ 매월 16일(홈택스 자료가 15일경 열린 뒤)에는 1 → 4 → 5 → 6 → 7 순서로 합니다. 2·3번은 PC마다 처음 한 번이고, 자세한 순서는 맨 아래 칸에 있습니다.<br>※ 회사 상황표 엑셀, TP 카드 엑셀, 변환 결과 폴더, 도우미의 chrome_profile·logs 폴더는 외부에 올리거나 보내지 않습니다.</div>
-      </div>
-    </div>
     <div class="card">
       <div class="card-header">
         <div class="card-header-icon blue">📂</div>
