@@ -194,7 +194,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.4 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.5 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
@@ -225,11 +225,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         <b>6. 위하고 업로드</b> — 업로드 도우미(④)를 실행하거나 직접 올립니다. 불러오기 방법은 "삭제하지 않고 추가로 반영".<br>
         <b>7. 위하고</b> — 하단 합계의 매입(공제)·일반(불공제) 건수를 체크표와 대조한 뒤 전표 전송은 직접 합니다.<br>
         <div style="font-weight:600;color:var(--navy);margin:12px 0 4px">처음 한 번 (업로드할 PC에서)</div>
-        <b>가.</b> Python 설치 — ④의 "Python 설치 파일 바로 받기" → 첫 화면 맨 아래 "Add python.exe to PATH" 체크 → Install Now.<br>
-        <b>나.</b> ④의 "내려받기"로 업로드 도우미 ZIP을 받아 압축을 풉니다 (ZIP 안에서 바로 실행하지 않습니다).<br>
-        <b>다.</b> 폴더 안의 <b>1_설치.bat</b> 실행 → "설치가 끝났습니다"가 나올 때까지 기다립니다.<br>
-        <b>라.</b> <b>2_화면탐색.bat</b> 실행 → 새로 열린 크롬에서 위하고 로그인 → 안내되는 장면마다 Enter (업로드 없음) → 생긴 logs 폴더를 전달합니다.<br>
-        <b>마.</b> 이후에는 <b>3_업로드.bat</b> 실행 → 4번에서 저장한 "YYYY년 M월 위하고업로드" 폴더 경로를 붙여넣습니다.<br>
+                맨 아래 <b>④ 위하고 업로드 도우미</b> 칸의 1~5번을 순서대로 따라 합니다. (1 파이썬 설치 → 2 도우미 받기 → 3 설치 → 4 화면 탐색 → 5 업로드)<br>
         <span style="color:var(--gray400)">※ 회사 상황표 엑셀, TP 카드 엑셀, 변환 결과 폴더, 도우미의 chrome_profile·logs 폴더는 외부에 올리거나 보내지 않습니다.</span>
       </div>
     </div>
@@ -289,15 +285,33 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         </div>
         <a class="btn dl" href="dl-7c41e9b2/wehago-upload-helper-v0.2.zip" download="위하고업로드 도우미_v0.2.zip" style="text-decoration:none">⬇ 내려받기</a>
       </div>
-      <div class="card-body" style="font-size:13px;line-height:1.8;color:var(--gray700)">
-        1. 업로드할 PC에 Python을 설치합니다. 설치 첫 화면 맨 아래 <b>"Add python.exe to PATH"</b>를 체크하고 Install Now.<br>
-        <span style="display:inline-flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px">
-          <a class="btn-opt" href="https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe" style="text-decoration:none">⬇ Python 설치 파일 바로 받기 (3.15.3 · 64비트)</a>
-          <a class="btn-opt" href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="text-decoration:none">↗ python.org 내려받기 페이지</a>
-        </span><br>
-        2. 내려받은 ZIP의 압축을 풀고 <b>1_설치.bat</b>을 실행합니다.<br>
-        3. 처음 한 번은 <b>2_화면탐색.bat</b>으로 화면 구조를 저장합니다 (업로드 없음).<br>
-        4. <b>3_업로드.bat</b>을 실행하고 위에서 저장한 "YYYY년 M월 위하고업로드" 폴더 경로를 넣습니다.<br>
+      <div class="card-body" style="font-size:13px;line-height:1.9;color:var(--gray700)">
+        <div style="font-weight:600;color:var(--navy)">1. 파이썬 설치</div>
+        ① 아래 주소를 누릅니다 →
+        <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">https://www.python.org/downloads/</a><br>
+        ② 큰 노란 버튼(install manager)은 누르지 않고, 그 바로 아래 줄의 파란 글자 <b>"Python 3.15.3"</b>(숫자는 달라질 수 있음)을 눌러 설치 파일을 받습니다.
+        <a class="btn-opt" href="https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe" style="text-decoration:none;padding:3px 10px;font-size:12px;margin-left:4px">⬇ 설치 파일 바로 받기</a><br>
+        ③ 받은 파일(python-3.15.3-amd64.exe)을 실행합니다.<br>
+        ④ 첫 화면 <b>맨 아래 "Add python.exe to PATH"를 체크</b>합니다. (위의 "Use admin privileges…"는 그대로 둡니다)<br>
+        ⑤ <b>Install Now</b>를 누르고, "Setup was successful"이 나오면 Close.<br>
+        <div style="font-weight:600;color:var(--navy);margin-top:10px">2. 업로드 도우미 받기</div>
+        ① 이 칸 오른쪽 위 <b>⬇ 내려받기</b>를 눌러 ZIP 파일을 받습니다.<br>
+        ② ZIP 파일을 마우스 오른쪽 버튼 → <b>압축 풀기</b>. (ZIP을 더블클릭해 그 안에서 바로 실행하면 안 됩니다)<br>
+        ③ 풀린 "위하고업로드 도우미" 폴더를 D:\ 나 바탕화면처럼 찾기 쉬운 곳에 둡니다.<br>
+        <div style="font-weight:600;color:var(--navy);margin-top:10px">3. 도우미 설치</div>
+        ① 폴더 안의 <b>1_설치.bat</b>을 더블클릭합니다. ("Windows의 PC 보호"가 뜨면 추가 정보 → 실행)<br>
+        ② 검은 창에 글자가 올라가다 <b>"설치가 끝났습니다"</b>가 나오면 아무 키나 눌러 닫습니다.<br>
+        <div style="font-weight:600;color:var(--navy);margin-top:10px">4. 화면 탐색 (처음 한 번 · 업로드 없음)</div>
+        ① <b>2_화면탐색.bat</b>을 더블클릭하면 크롬 창이 새로 열립니다. 거기서 위하고에 로그인합니다.<br>
+        ② 검은 창에 나오는 장면을 새 크롬 창에 직접 띄운 뒤, 검은 창을 누르고 Enter. 7개 장면을 반복합니다.<br>
+        ③ 마지막(방법 선택 창)은 위하고에서 <b>취소</b>로 닫습니다.<br>
+        ④ 폴더 안에 생긴 <b>logs</b> 폴더를 압축해 세무사님께 전달합니다.<br>
+        <div style="font-weight:600;color:var(--navy);margin-top:10px">5. 업로드</div>
+        ① <b>3_업로드.bat</b>을 더블클릭합니다.<br>
+        ② 위 ③에서 저장한 "YYYY년 M월 위하고업로드" 폴더의 경로를 붙여넣고 Enter. (탐색기에서 폴더를 Shift+오른쪽 버튼 → 경로로 복사)<br>
+        ③ 열린 크롬에서 위하고 로그인 → 검은 창에서 Enter.<br>
+        ④ 파일마다 카드거래처 선택과 건수 확인에서 멈춥니다. 확인하고 Enter를 누르면 올라갑니다.<br>
+        ⑤ 끝나면 위하고에서 건수를 확인하고 전표 전송은 직접 합니다.<br>
         <span style="color:var(--gray400)">※ 회사 상황표에 사업자번호 또는 위하고 상호가 있어야 업체를 찾습니다. 불러오기 방법은 항상 "삭제하지 않고 추가로 반영"입니다.</span>
       </div>
     </div>
