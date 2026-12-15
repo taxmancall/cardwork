@@ -228,7 +228,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.18 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.20 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
@@ -252,8 +252,8 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
           <a class="fb" href="https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe">⬇ 설치 파일 받기</a>
           <a class="fb s" href="https://www.python.org/downloads/" target="_blank" rel="noopener">↗ 파이썬 홈페이지</a></div>
         <div class="fs o"><div class="fs-h"><div class="fs-n">3</div><span class="fs-tag">처음 한 번</span></div>
-          <div class="fs-t">업로드 도우미 설치</div><div class="fs-d">압축 풀기 → 1_설치.bat 실행</div>
-          <a class="fb" href="dl-7c41e9b2/wehago-upload-helper-v0.7.zip" download="위하고업로드 도우미_v0.7.zip">⬇ 도우미 받기</a></div>
+          <div class="fs-t">업로드 도우미 설치</div><div class="fs-d">압축 풀기 → 1_설치.bat 실행 → 바탕화면에 "위하고 업로드" 아이콘 생김</div>
+          <a class="fb" href="dl-7c41e9b2/wehago-upload-helper-v0.9.zip" download="위하고업로드 도우미_v0.9.zip">⬇ 도우미 받기</a></div>
         <div class="fs m"><div class="fs-h"><div class="fs-n">4</div><span class="fs-tag">매월</span></div>
           <div class="fs-t">회사 상황표 올리기</div><div class="fs-d">엑셀 불러오기로 전체 업체 상황표를 먼저 올림</div></div>
         <div class="fs m"><div class="fs-h"><div class="fs-n">5</div><span class="fs-tag">매월</span></div>
@@ -261,7 +261,8 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         <div class="fs m"><div class="fs-h"><div class="fs-n">6</div><span class="fs-tag">매월</span></div>
           <div class="fs-t">일괄 변환</div><div class="fs-d">검증 "일치" 확인 → 폴더 저장 → 확인필요 검토</div></div>
         <div class="fs m"><div class="fs-h"><div class="fs-n">7</div><span class="fs-tag">매월</span></div>
-          <div class="fs-t">위하고 업로드</div><div class="fs-d">도우미의 3_업로드.bat 실행 → 6번에서 받은 ZIP을 자동으로 찾음 → Enter → "확정가능"까지 자동</div></div>
+          <div class="fs-t">위하고 업로드</div><div class="fs-d">아래 버튼 또는 바탕화면 "위하고 업로드" 아이콘 → 6번에서 받은 ZIP을 자동으로 찾음 → Enter → "확정가능"까지 자동 · 미등록 카드는 건너뛰고 끝에 안내</div>
+          <a class="fb" href="cardwork-upload://run">▶ 업로드 실행</a></div>
         <div class="fs end"><div class="fs-h"><div class="fs-n">✓</div><span class="fs-tag">직원</span></div>
           <div class="fs-t">확인 후 전표 전송</div><div class="fs-d">매입(공제)·일반(불공제) 건수 대조 후 직접 전송</div></div>
       </div>
@@ -340,10 +341,10 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="card-header">
         <div class="card-header-icon blue">⬆️</div>
         <div style="flex:1">
-          <div class="card-title">2 · 3 · 7. 파이썬 · 업로드 도우미 · 위하고 업로드 (PC 프로그램 · 시험판 v0.7)</div>
+          <div class="card-title">2 · 3 · 7. 파이썬 · 업로드 도우미 · 위하고 업로드 (PC 프로그램 · 시험판 v0.9)</div>
           <div class="card-sub">변환한 업체별 폴더를 위하고에 올려 주는 프로그램 · 전표상태 "확정가능"까지만 진행, 전표 전송은 하지 않음</div>
         </div>
-        <a class="btn dl" href="dl-7c41e9b2/wehago-upload-helper-v0.7.zip" download="위하고업로드 도우미_v0.7.zip" style="text-decoration:none">⬇ 내려받기</a>
+        <a class="btn dl" href="dl-7c41e9b2/wehago-upload-helper-v0.9.zip" download="위하고업로드 도우미_v0.9.zip" style="text-decoration:none">⬇ 내려받기</a>
       </div>
       <div class="card-body" style="font-size:13px;line-height:1.9;color:var(--gray700)">
         <div style="font-weight:600;color:var(--navy)">2. 파이썬 설치 (처음 한 번 · 새 버전으로 바꿀 때)</div>
@@ -359,17 +360,18 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         ② ZIP 파일을 마우스 오른쪽 버튼 → <b>압축 풀기</b>. (ZIP을 더블클릭해 그 안에서 바로 실행하면 안 됩니다)<br>
         ③ 풀린 "위하고업로드 도우미" 폴더를 D:\ 나 바탕화면처럼 찾기 쉬운 곳에 둡니다.<br>
         ④ 폴더 안의 <b>1_설치.bat</b>을 더블클릭합니다. ("Windows의 PC 보호"가 뜨면 추가 정보 → 실행)<br>
-        ⑤ 검은 창에 글자가 올라가다 <b>"설치가 끝났습니다"</b>가 나오면 아무 키나 눌러 닫습니다.<br>
+        ⑤ 검은 창에 글자가 올라가다 <b>"설치가 끝났습니다"</b>가 나오면 아무 키나 눌러 닫습니다. 바탕화면에 <b>"위하고 업로드"</b> 아이콘이 생깁니다.<br>
+        ⑥ 도우미 폴더를 다른 곳으로 옮겼거나 새 버전을 받았으면 1_설치.bat을 다시 실행합니다. (예전 버전을 쓰던 PC도 v0.9를 받아 한 번 다시 설치)<br>
         <div style="font-weight:600;color:var(--navy);margin-top:10px">3-1. 화면 탐색 (시험판 기간에 한 번 · 업로드 없음)</div>
         ① <b>2_화면탐색.bat</b>을 더블클릭하면 전용 크롬 창이 새로 열립니다. 그 창에서 위하고에 로그인합니다.<br>
         ② 검은 창에 나오는 장면을 새 크롬 창에 직접 띄운 뒤, 검은 창을 누르고 Enter. 7개 장면을 반복합니다.<br>
         ③ 마지막(방법 선택 창)은 위하고에서 <b>취소</b>로 닫습니다.<br>
         ④ 폴더 안에 생긴 <b>logs</b> 폴더를 압축해 세무사님께 전달합니다.<br>
         <div style="font-weight:600;color:var(--navy);margin-top:10px">7. 위하고 업로드 (업로드 도우미 실행)</div>
-        ① <b>3_업로드.bat</b>을 더블클릭합니다.<br>
+        ① <a class="btn-opt" href="cardwork-upload://run" style="text-decoration:none;padding:3px 10px;font-size:12px">▶ 업로드 실행</a> 을 누릅니다. 크롬이 "…을(를) 여시겠습니까?"라고 물으면 <b>열기</b>를 누릅니다. 버튼이 반응하지 않으면 바탕화면의 <b>"위하고 업로드"</b> 아이콘(또는 도우미 폴더의 3_업로드.bat)을 더블클릭합니다.<br>
         ② 다운로드 폴더에서 가장 최근 "…위하고업로드" ZIP/폴더를 찾아 보여 줍니다. 맞으면 <b>Enter</b>만 누릅니다(ZIP은 자동으로 풀림). 다른 것을 고르려면 n → 선택 창에서 고릅니다. ZIP을 3_업로드.bat 위에 끌어다 놓아도 됩니다.<br>
         ③ <b>새로 열린 전용 크롬 창</b>에서 위하고에 로그인 → 검은 창에서 Enter. (평소 쓰는 크롬 창이 아닙니다)<br>
-        ④ 업체별·카드별로 멈추지 않고 일괄 업로드합니다(카드거래처는 카드번호로 자동 선택). "결제 계정 및 거래처등록" 창이 뜰 때만 멈추니, 각 줄의 Code에 카드거래처를 넣고 확인한 뒤 Enter를 누릅니다.<br>
+        ④ 업체별·카드별로 멈추지 않고 일괄 업로드합니다(카드거래처는 카드번호로 자동 선택). <b>위하고에 등록되지 않은 카드는 그 카드만 건너뛰고</b>, 끝나면 검은 창과 "카드미등록_안내.txt"에 업체·카드번호 목록이 나옵니다. 위하고에 카드를 등록한 뒤 다시 실행하면 그 카드들만 이어서 올라갑니다. "결제 계정 및 거래처등록" 창이 뜰 때만 멈추니, 각 줄의 Code에 카드거래처를 넣고 확인한 뒤 Enter를 누릅니다.<br>
         ⑤ 끝나면 위하고 하단 합계의 매입(공제)·일반(불공제) 건수를 체크표와 대조하고, <b>전표 전송은 직원이 직접</b> 합니다.<br>
         <span style="color:var(--gray400)">※ 회사 상황표에 사업자번호 또는 위하고 상호가 있어야 업체를 찾습니다. 불러오기 방법은 항상 "삭제하지 않고 추가로 반영"입니다.</span>
       </div>
