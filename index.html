@@ -228,7 +228,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.16 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.17 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
@@ -257,7 +257,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         <div class="fs m"><div class="fs-h"><div class="fs-n">4</div><span class="fs-tag">매월</span></div>
           <div class="fs-t">엑셀 저장된 폴더 지정</div><div class="fs-d">TP에서 받은 전월 카드 엑셀 폴더 선택 · 작업 월 확인</div></div>
         <div class="fs m"><div class="fs-h"><div class="fs-n">5</div><span class="fs-tag">매월</span></div>
-          <div class="fs-t">회사 상황표 올리기</div><div class="fs-d">엑셀 불러오기 · 노란 줄(신규 업체) 채우기</div></div>
+          <div class="fs-t">회사 상황표 올리기</div><div class="fs-d">엑셀 불러오기 · 노란 줄(신규 업체) 채우기 · 차량 공제/불공제 선택</div></div>
         <div class="fs m"><div class="fs-h"><div class="fs-n">6</div><span class="fs-tag">매월</span></div>
           <div class="fs-t">일괄 변환</div><div class="fs-d">검증 "일치" 확인 → 폴더 저장 → 확인필요 검토</div></div>
         <div class="fs m"><div class="fs-h"><div class="fs-n">7</div><span class="fs-tag">매월</span></div>
@@ -671,6 +671,20 @@ function isWeekday(dt){
   return !S.closedDow.includes(d.getDay());
 }
 
+/* 차량 관련 지출(주유·주차·통행료): 회사 상황표의 '차량' 값으로 공제 여부 결정
+   공제 = 공제 대상 차량(세액이 있는 과세 가맹점 건만 공제) / 불공제 = 불공제 차량 / 없음 = 차량 없는 업체(불공제+확인) / 그 외 = 홈택스 값 */
+function carRule(kind,row){
+  const car=S.car, tax=Number(row['세액'])||0, ty=String(row['가맹점유형']||''), bigo=String(row['비고']||'');
+  if(car==='없음')return{gon:'불공제',rev:true,note:kind+'(차량 없음 업체)→불공제·확인'};
+  if(car==='불공제')return{gon:'불공제',rev:false,note:kind+'(불공제 차량)→차량유지비·불공제'};
+  if(car==='공제'){
+    if(S.tax==='면세')return{gon:null,rev:false,note:kind+'→차량유지비'};
+    const okType=!ty||ty==='법인사업자'||ty==='일반과세자';
+    if(tax>0&&okType&&bigo!=='당연불공제')return{gon:'공제',rev:false,note:kind+'(공제 차량)→차량유지비·공제'};
+    return{gon:'불공제',rev:false,note:kind+'(공제 차량이나 세액 없음·면세/간이 가맹점)→불공제'};
+  }
+  return{gon:null,rev:false,note:kind+'→차량유지비'};
+}
 function ct(){if(S.emp==='있음')return'emp';if(S.biz==='법인')return'corp';return'indiv';}
 
 function classifyRow(row,dt,dup){
@@ -702,8 +716,8 @@ function classifyRow(row,dt,dup){
     else if(AMT>S.thr){code=813;note='식사('+fmtN(AMT)+'원>'+fmtN(S.thr)+'원)→기업업무추진비';}
     else{code=811;note='식사(영업일,'+fmtN(AMT)+'원)→복리후생비';}
   }
-  else if(incArr(PARK_종목,B)||incArrI(PARK_상호,G)){code=822;note='주차/통행료→차량유지비';if(S.car==='없음'){gonOver='불공제';rev=true;note='주차/통행료(차량 없음 업체)→불공제·확인';}}
-  else if(incArr(FUEL_종목,B)){code=822;note='주유→차량유지비';if(S.car==='없음'){gonOver='불공제';rev=true;note='주유(차량 없음 업체)→불공제·확인';}}
+  else if(incArr(PARK_종목,B)||incArrI(PARK_상호,G)){code=822;const c=carRule('주차/통행료',row);note=c.note;if(c.gon)gonOver=c.gon;if(c.rev)rev=true;}
+  else if(incArr(FUEL_종목,B)){code=822;const c=carRule('주유',row);note=c.note;if(c.gon)gonOver=c.gon;if(c.rev)rev=true;}
   else if(incArrI(TRANS_상호,G)||incArr(TRANS_업태,A)||incArr(TRANS_종목,B)){code=812;note='교통→여비교통비';}
   else if(incArr(TELECOM_업태,A)||incArr(TELECOM_종목,B)||incArrI(TELECOM_상호,G)){code=814;note='통신→통신비';}
   else if(incArr(INS_업태,A)||incArr(INS_종목,B)){code=821;note='보험→보험료';}
@@ -1235,7 +1249,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;',
 function loadProf(){try{const t=localStorage.getItem(PROF_KEY);if(t)B.prof=JSON.parse(t)||{};}catch(e){}}
 function saveProf(){try{localStorage.setItem(PROF_KEY,JSON.stringify(B.prof));}catch(e){}}
 function normName(s){return String(s||'').replace(/주식회사|\(주\)|（주）|㈜|\s/g,'').trim();}
-function defProf(code,name){return{code:code||'',name:name||'',bizno:'',wname:'',biz:'개인',tax:'과세',emp:'있음',car:'있음',thr:100000,mart:'',ind:'',memo:'',_new:true};}
+function defProf(code,name){return{code:code||'',name:name||'',bizno:'',wname:'',biz:'개인',tax:'과세',emp:'있음',car:'불공제',thr:100000,mart:'',ind:'',memo:'',_new:true};}
 /* TP 파일명: 00686_라몬_사업용신용카드_20260701_20261031_20261215115337.xls */
 function parseTpName(fn){
   const base=String(fn).replace(/^.*[\\/]/,'').replace(/\.(xlsx?|XLSX?)$/,'');
@@ -1306,7 +1320,7 @@ function profFor(e){
 }
 function applyProf(p){
   S.biz=p.biz;S.tax=p.tax;S.emp=p.emp;S.thr=Number(p.thr)||100000;
-  S.car=p.car||'있음';S.mart=p.mart?Number(p.mart):null;S.hol=[];S.closedDow=[0,6];
+  S.car=(p.car==='있음'||!p.car)?'불공제':p.car;S.mart=p.mart?Number(p.mart):null;S.hol=[];S.closedDow=[0,6];
 }
 /* 핵심: entries(파일별 파싱 결과) + 상황표 + 작업 월 → 업체별 카드 파일 */
 function batchConvert(entries,ym){
@@ -1355,7 +1369,7 @@ function batchSummaryWb(res,ym){
   for(const c of res){
     for(const k of c.cards)chk.push({'업체코드':c.code,'업체명':c.name,'폴더':c.folder,'파일명':k.fname,
       '사업자번호':c.prof.bizno||'','위하고상호':c.prof.wname||'','카드사':k.rows[0]._co,'카드번호':k.cardNo,'카드표시':k.label,'건수':k.cnt,'합계금액':k.sum,'공제건수':k.gcnt,'불공제건수':k.cnt-k.gcnt,'공제세액':k.gtax,'업로드완료':''});
-    sumr.push({'업체코드':c.code,'업체명':c.name,'구분':c.prof.biz,'과세유형':c.prof.tax,'직원':c.prof.emp,'차량':c.prof.car,
+    sumr.push({'업체코드':c.code,'업체명':c.name,'구분':c.prof.biz,'과세유형':c.prof.tax,'직원':c.prof.emp,'차량':(c.prof.car==='있음'||!c.prof.car)?'불공제':c.prof.car,
       '신규(상황표 미입력)':c.prof._new?'확인필요':'','카드수':c.cards.length,'건수':c.outCnt,'합계금액':c.outSum,
       '공제건수':c.rows.filter(r=>r['공제여부']==='공제').length,
       '공제세액':c.rows.filter(r=>r['공제여부']==='공제').reduce((s,r)=>s+r._tax,0),
@@ -1429,13 +1443,13 @@ function setP(k,f,v){const p=B.prof[k];if(!p)return;p[f]=(f==='thr')?Number(v):v
 function renderProf(){
   const keys=profKeys();
   const sel=(k,f,cur,opts)=>`<select onchange="setP('${esc(k)}','${f}',this.value)">${opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${t}</option>`;}).join('')}</select>`;
-  document.getElementById('bProf').innerHTML=keys.length?`<table><thead><tr><th>코드</th><th>업체명(TP)</th><th>사업자번호</th><th>위하고 상호</th><th>구분</th><th>과세유형</th><th>4대보험 직원</th><th>차량</th><th>식대 기준</th><th>마트·식자재 계정</th><th>업종/메모</th></tr></thead><tbody>${
+  document.getElementById('bProf').innerHTML=keys.length?`<table><thead><tr><th>코드</th><th>업체명(TP)</th><th>사업자번호</th><th>위하고 상호</th><th>구분</th><th>과세유형</th><th>4대보험 직원</th><th>차량(주유·주차)</th><th>식대 기준</th><th>마트·식자재 계정</th><th>업종/메모</th></tr></thead><tbody>${
     keys.map(k=>{const p=B.prof[k];return`<tr id="pr_${esc(k)}" class="${p._new?'rev':''}"><td class="mono">${esc(p.code)}</td>
       <td><input value="${esc(p.name)}" onchange="setP('${esc(k)}','name',this.value)" style="width:110px"></td>
       <td><input value="${esc(p.bizno||'')}" placeholder="000-00-00000" onchange="setP('${esc(k)}','bizno',this.value)" style="width:105px"></td>
       <td><input value="${esc(p.wname||'')}" onchange="setP('${esc(k)}','wname',this.value)" style="width:150px"></td>
       <td>${sel(k,'biz',p.biz,['개인','법인'])}</td><td>${sel(k,'tax',p.tax,['과세','면세','겸영'])}</td>
-      <td>${sel(k,'emp',p.emp,['있음','없음'])}</td><td>${sel(k,'car',p.car,['있음','없음'])}</td>
+      <td>${sel(k,'emp',p.emp,['있음','없음'])}</td><td>${sel(k,'car',(p.car==='있음'||!p.car)?'불공제':p.car,[['공제','공제 차량'],['불공제','불공제 차량'],['없음','차량 없음']])}</td>
       <td>${sel(k,'thr',p.thr,[[50000,'5만 초과'],[100000,'10만 초과'],[150000,'15만 초과'],[200000,'20만 초과']])}</td>
       <td>${sel(k,'mart',p.mart,[['','기본 규칙'],['153','153 원재료'],['146','146 상품'],['830','830 소모품비'],['811','811 복리후생비']])}</td>
       <td><input value="${esc(p.ind)}" onchange="setP('${esc(k)}','ind',this.value)" style="width:140px"></td></tr>`;}).join('')
@@ -1448,6 +1462,8 @@ function profExport(){
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows,{header:PROF_COLS}),'회사상황표');
   XLSX.writeFile(wb,'회사상황표.xlsx');
 }
+function carVal(v){const s=String(v==null?'':v).replace(/\s/g,'');
+  if(/불공제/.test(s))return'불공제'; if(/공제/.test(s))return'공제'; if(/없|무|^N$|^X$|^0$/i.test(s))return'없음'; return'불공제';}
 function profRowsToMap(rows){
   let n=0;
   for(const r of rows){
@@ -1458,7 +1474,7 @@ function profRowsToMap(rows){
     B.prof[k]={code,name,bizno:String(r['사업자번호']||r['사업자등록번호']||'').trim(),wname:String(r['위하고상호']||'').trim(),
       biz:/법인/.test(String(r['구분']))?'법인':'개인',
       tax:/겸/.test(String(r['과세유형']))?'겸영':(/면세/.test(String(r['과세유형']))?'면세':'과세'),
-      emp:yn(r['직원']===undefined?r['4대직원']:r['직원']),car:yn(r['차량']),
+      emp:yn(r['직원']===undefined?r['4대직원']:r['직원']),car:carVal(r['차량']),
       thr:Number(r['식대기준'])||100000,mart:String(r['마트식자재계정']||'').replace(/\D/g,''),
       ind:String(r['업종']||''),memo:String(r['메모']||'')};
     n++;
