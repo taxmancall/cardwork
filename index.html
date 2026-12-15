@@ -194,7 +194,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.5 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.6 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
@@ -212,28 +212,25 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         <div class="card-header-icon green">📋</div>
         <div style="flex:1">
           <div class="card-title">작업 순서 안내</div>
-          <div class="card-sub">매월 16일 작업 순서와 처음 한 번 하는 준비 · 눌러서 접기/펴기</div>
+          <div class="card-sub">1 위하고 로그인 → 2 파이썬 → 3 도우미 설치 → 4 폴더 지정 → 5 상황표 → 6 일괄 변환 → 7 위하고 업로드 · 눌러서 접기/펴기</div>
         </div>
       </div>
       <div class="card-body" id="guideBody" style="font-size:13px;line-height:1.85;color:var(--gray700)">
-        <div style="font-weight:600;color:var(--navy);margin-bottom:4px">매월 16일 (홈택스 자료가 15일경 열린 뒤)</div>
-        <b>1. TP</b> — 전 업체의 전월 사업용신용카드 엑셀을 정해진 폴더에 내려받습니다.<br>
-        <b>2. 이 화면 ①</b> — "폴더 선택"으로 TP 저장 폴더를 고르고 작업 월을 확인합니다.<br>
-        <b>3. 이 화면 ②</b> — 회사 상황표를 "엑셀 불러오기"로 읽습니다. 노란 줄(신규 업체)은 사업자번호·위하고 상호·과세유형·직원·차량을 채웁니다.<br>
-        <b>4. 이 화면 ③</b> — "일괄 변환"을 누르고 검증이 전부 "일치"인지 봅니다. ZIP 또는 PC 폴더로 저장합니다.<br>
-        <b>5. 확인</b> — 저장된 "00 … 전체요약_업로드체크표.xlsx"의 [확인필요] 시트를 보고 필요한 건을 고칩니다.<br>
-        <b>6. 위하고 업로드</b> — 업로드 도우미(④)를 실행하거나 직접 올립니다. 불러오기 방법은 "삭제하지 않고 추가로 반영".<br>
-        <b>7. 위하고</b> — 하단 합계의 매입(공제)·일반(불공제) 건수를 체크표와 대조한 뒤 전표 전송은 직접 합니다.<br>
-        <div style="font-weight:600;color:var(--navy);margin:12px 0 4px">처음 한 번 (업로드할 PC에서)</div>
-                맨 아래 <b>④ 위하고 업로드 도우미</b> 칸의 1~5번을 순서대로 따라 합니다. (1 파이썬 설치 → 2 도우미 받기 → 3 설치 → 4 화면 탐색 → 5 업로드)<br>
-        <span style="color:var(--gray400)">※ 회사 상황표 엑셀, TP 카드 엑셀, 변환 결과 폴더, 도우미의 chrome_profile·logs 폴더는 외부에 올리거나 보내지 않습니다.</span>
+        <b>1. 위하고 로그인</b> — 크롬에서 위하고에 로그인합니다. (7번에서 업로드 도우미가 여는 전용 크롬 창에는 한 번 더 로그인해야 합니다)<br>
+        <b>2. 파이썬 설치</b> — 처음 한 번만. 새 버전으로 바꿀 때도 같은 방법입니다. → 아래 <b>"2. 파이썬 설치"</b> 칸<br>
+        <b>3. 업로드 도우미 설치</b> — 처음 한 번만. → 아래 <b>"3. 업로드 도우미 설치"</b> 칸<br>
+        <b>4. 엑셀 저장된 폴더 지정</b> — TP에서 전월 사업용신용카드 엑셀을 받아 둔 폴더를 "폴더 선택"으로 고르고 작업 월을 확인합니다.<br>
+        <b>5. 회사 상황표 올리기</b> — "엑셀 불러오기"로 회사상황표.xlsx를 읽습니다. 노란 줄(신규 업체)은 사업자번호·위하고 상호·과세유형·직원·차량을 채웁니다.<br>
+        <b>6. 일괄 변환</b> — "일괄 변환"을 누르고 검증이 전부 "일치"인지 본 뒤, ZIP 또는 PC 폴더로 저장합니다. 전체요약 엑셀의 [확인필요] 시트를 검토합니다.<br>
+        <b>7. 위하고 업로드</b> — 3_업로드.bat을 실행해 6번에서 저장한 폴더를 올립니다. 전표상태 "확정가능"까지 올라가면, <b>건수 대조와 전표 전송은 직원이 직접</b> 합니다.<br>
+        <span style="color:var(--gray400)">※ 매월 16일(홈택스 자료가 15일경 열린 뒤)에는 1 → 4 → 5 → 6 → 7 순서로 합니다. 2·3번은 PC마다 처음 한 번입니다.<br>※ 회사 상황표 엑셀, TP 카드 엑셀, 변환 결과 폴더, 도우미의 chrome_profile·logs 폴더는 외부에 올리거나 보내지 않습니다.</span>
       </div>
     </div>
     <div class="card">
       <div class="card-header">
         <div class="card-header-icon blue">📂</div>
         <div>
-          <div class="card-title">① TP 저장 폴더 선택</div>
+          <div class="card-title">4. 엑셀 저장된 폴더 지정 (TP 저장 폴더)</div>
           <div class="card-sub">TP에서 받은 "코드_업체명_사업용신용카드_기간.xls" 파일을 폴더째 읽습니다 (하위 폴더 포함)</div>
         </div>
       </div>
@@ -256,7 +253,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="card-header">
         <div class="card-header-icon green">🏢</div>
         <div style="flex:1">
-          <div class="card-title">② 회사 상황표</div>
+          <div class="card-title">5. 회사 상황표</div>
           <div class="card-sub">업체별 기초 정보 · 한 번 저장해 두면 매달 그대로 적용 · 노란 줄 = 아직 확인하지 않은 신규 업체</div>
         </div>
         <button class="btn-opt" onclick="document.getElementById('pIn').click()">엑셀 불러오기</button>
@@ -269,7 +266,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="card-header">
         <div class="card-header-icon amber">⚙️</div>
         <div style="flex:1">
-          <div class="card-title">③ 일괄 변환</div>
+          <div class="card-title">6. 일괄 변환</div>
           <div class="card-sub">업체별 폴더 → 카드별 위하고 업로드 엑셀 · 업로드 체크표 · 확인 필요 목록</div>
         </div>
         <button class="btn next" id="bRun" onclick="bRun()" disabled>일괄 변환 →</button>
@@ -280,13 +277,13 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="card-header">
         <div class="card-header-icon blue">⬆️</div>
         <div style="flex:1">
-          <div class="card-title">④ 위하고 업로드 도우미 (PC 프로그램 · 시험판 v0.2)</div>
+          <div class="card-title">2 · 3 · 7. 파이썬 · 업로드 도우미 · 위하고 업로드 (PC 프로그램 · 시험판 v0.2)</div>
           <div class="card-sub">변환한 업체별 폴더를 위하고에 올려 주는 프로그램 · 전표상태 "확정가능"까지만 진행, 전표 전송은 하지 않음</div>
         </div>
         <a class="btn dl" href="dl-7c41e9b2/wehago-upload-helper-v0.2.zip" download="위하고업로드 도우미_v0.2.zip" style="text-decoration:none">⬇ 내려받기</a>
       </div>
       <div class="card-body" style="font-size:13px;line-height:1.9;color:var(--gray700)">
-        <div style="font-weight:600;color:var(--navy)">1. 파이썬 설치</div>
+        <div style="font-weight:600;color:var(--navy)">2. 파이썬 설치 (처음 한 번 · 새 버전으로 바꿀 때)</div>
         ① 아래 주소를 누릅니다 →
         <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="color:var(--blue);font-weight:600">https://www.python.org/downloads/</a><br>
         ② 큰 노란 버튼(install manager)은 누르지 않고, 그 바로 아래 줄의 파란 글자 <b>"Python 3.15.3"</b>(숫자는 달라질 수 있음)을 눌러 설치 파일을 받습니다.
@@ -294,24 +291,23 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         ③ 받은 파일(python-3.15.3-amd64.exe)을 실행합니다.<br>
         ④ 첫 화면 <b>맨 아래 "Add python.exe to PATH"를 체크</b>합니다. (위의 "Use admin privileges…"는 그대로 둡니다)<br>
         ⑤ <b>Install Now</b>를 누르고, "Setup was successful"이 나오면 Close.<br>
-        <div style="font-weight:600;color:var(--navy);margin-top:10px">2. 업로드 도우미 받기</div>
+        <div style="font-weight:600;color:var(--navy);margin-top:10px">3. 업로드 도우미 설치 (처음 한 번)</div>
         ① 이 칸 오른쪽 위 <b>⬇ 내려받기</b>를 눌러 ZIP 파일을 받습니다.<br>
         ② ZIP 파일을 마우스 오른쪽 버튼 → <b>압축 풀기</b>. (ZIP을 더블클릭해 그 안에서 바로 실행하면 안 됩니다)<br>
         ③ 풀린 "위하고업로드 도우미" 폴더를 D:\ 나 바탕화면처럼 찾기 쉬운 곳에 둡니다.<br>
-        <div style="font-weight:600;color:var(--navy);margin-top:10px">3. 도우미 설치</div>
-        ① 폴더 안의 <b>1_설치.bat</b>을 더블클릭합니다. ("Windows의 PC 보호"가 뜨면 추가 정보 → 실행)<br>
-        ② 검은 창에 글자가 올라가다 <b>"설치가 끝났습니다"</b>가 나오면 아무 키나 눌러 닫습니다.<br>
-        <div style="font-weight:600;color:var(--navy);margin-top:10px">4. 화면 탐색 (처음 한 번 · 업로드 없음)</div>
-        ① <b>2_화면탐색.bat</b>을 더블클릭하면 크롬 창이 새로 열립니다. 거기서 위하고에 로그인합니다.<br>
+        ④ 폴더 안의 <b>1_설치.bat</b>을 더블클릭합니다. ("Windows의 PC 보호"가 뜨면 추가 정보 → 실행)<br>
+        ⑤ 검은 창에 글자가 올라가다 <b>"설치가 끝났습니다"</b>가 나오면 아무 키나 눌러 닫습니다.<br>
+        <div style="font-weight:600;color:var(--navy);margin-top:10px">3-1. 화면 탐색 (시험판 기간에 한 번 · 업로드 없음)</div>
+        ① <b>2_화면탐색.bat</b>을 더블클릭하면 전용 크롬 창이 새로 열립니다. 그 창에서 위하고에 로그인합니다.<br>
         ② 검은 창에 나오는 장면을 새 크롬 창에 직접 띄운 뒤, 검은 창을 누르고 Enter. 7개 장면을 반복합니다.<br>
         ③ 마지막(방법 선택 창)은 위하고에서 <b>취소</b>로 닫습니다.<br>
         ④ 폴더 안에 생긴 <b>logs</b> 폴더를 압축해 세무사님께 전달합니다.<br>
-        <div style="font-weight:600;color:var(--navy);margin-top:10px">5. 업로드</div>
+        <div style="font-weight:600;color:var(--navy);margin-top:10px">7. 위하고 업로드</div>
         ① <b>3_업로드.bat</b>을 더블클릭합니다.<br>
-        ② 위 ③에서 저장한 "YYYY년 M월 위하고업로드" 폴더의 경로를 붙여넣고 Enter. (탐색기에서 폴더를 Shift+오른쪽 버튼 → 경로로 복사)<br>
-        ③ 열린 크롬에서 위하고 로그인 → 검은 창에서 Enter.<br>
+        ② 6번에서 저장한 "YYYY년 M월 위하고업로드" 폴더의 경로를 붙여넣고 Enter. (탐색기에서 폴더를 Shift+오른쪽 버튼 → 경로로 복사)<br>
+        ③ <b>새로 열린 전용 크롬 창</b>에서 위하고에 로그인 → 검은 창에서 Enter. (평소 쓰는 크롬 창이 아닙니다)<br>
         ④ 파일마다 카드거래처 선택과 건수 확인에서 멈춥니다. 확인하고 Enter를 누르면 올라갑니다.<br>
-        ⑤ 끝나면 위하고에서 건수를 확인하고 전표 전송은 직접 합니다.<br>
+        ⑤ 끝나면 위하고 하단 합계의 매입(공제)·일반(불공제) 건수를 체크표와 대조하고, <b>전표 전송은 직원이 직접</b> 합니다.<br>
         <span style="color:var(--gray400)">※ 회사 상황표에 사업자번호 또는 위하고 상호가 있어야 업체를 찾습니다. 불러오기 방법은 항상 "삭제하지 않고 추가로 반영"입니다.</span>
       </div>
     </div>
