@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script src="/staff/gate.js"></script>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>카드매입 위하고 변환기</title>
+<title>카드매입 위하고 변환기 · 원제우세무사</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy: #0f1f3d;
-  --navy2: #1a3060;
-  --blue: #2563eb;
-  --blue-lt: #dbeafe;
+  --navy: #0f3d2e;
+  --navy2: #14532d;
+  --blue: #15803d;
+  --blue-lt: #dcfce7;
   --green: #059669;
   --green-lt: #d1fae5;
   --red: #dc2626;
@@ -189,13 +191,72 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
     <div class="app-logo-icon">💳</div>
     <div>
       <div class="app-logo-text">카드매입 위하고 변환기</div>
-      <div class="app-logo-sub">국세청 자료 → 위하고 업로드 양식</div>
+      <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v4.3 · 2026 · 홈택스 입력</div>
+  <div class="header-badge">v5.1 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
+
+  <!-- MODE -->
+  <div class="btn-group" style="margin-bottom:1.25rem">
+    <button class="btn-opt sel" data-mode="batch" onclick="setMode('batch')">🗂 전 업체 일괄 (TP 폴더)</button>
+    <button class="btn-opt" data-mode="single" onclick="setMode('single')">🏢 한 업체씩</button>
+  </div>
+
+  <!-- ===================== 일괄 모드 ===================== -->
+  <div id="batch">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon blue">📂</div>
+        <div>
+          <div class="card-title">① TP 저장 폴더 선택</div>
+          <div class="card-sub">TP에서 받은 "코드_업체명_사업용신용카드_기간.xls" 파일을 폴더째 읽습니다 (하위 폴더 포함)</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn next" onclick="document.getElementById('bDir').click()">📁 폴더 선택</button>
+          <button class="btn-opt" onclick="document.getElementById('bFi').click()">파일로 선택</button>
+          <button class="btn-opt" onclick="bClear()">비우기</button>
+          <span id="bInfo" style="font-size:13px;color:var(--gray500)"></span>
+        </div>
+        <input type="file" id="bDir" webkitdirectory multiple style="display:none" onchange="bAdd(this.files);this.value=''">
+        <input type="file" id="bFi" accept=".xlsx,.xls" multiple style="display:none" onchange="bAdd(this.files);this.value=''">
+        <div class="fg" style="margin-top:14px">
+          <div class="fg-label">작업 월 (파일에 여러 달이 섞여 있어도 이 달만 변환)</div>
+          <select id="bMonth" style="padding:8px 12px;border:1.5px solid var(--gray200);border-radius:8px;font-family:var(--font);font-size:14px"></select>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon green">🏢</div>
+        <div style="flex:1">
+          <div class="card-title">② 회사 상황표</div>
+          <div class="card-sub">업체별 기초 정보 · 한 번 저장해 두면 매달 그대로 적용 · 노란 줄 = 아직 확인하지 않은 신규 업체</div>
+        </div>
+        <button class="btn-opt" onclick="document.getElementById('pIn').click()">엑셀 불러오기</button>
+        <button class="btn-opt" onclick="profExport()" style="margin-left:6px">엑셀 저장</button>
+        <input type="file" id="pIn" accept=".xlsx,.xls" style="display:none" onchange="profImport(this.files[0]);this.value=''">
+      </div>
+      <div class="card-body" style="padding:0"><div class="table-wrap" id="bProf"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon amber">⚙️</div>
+        <div style="flex:1">
+          <div class="card-title">③ 일괄 변환</div>
+          <div class="card-sub">업체별 폴더 → 카드별 위하고 업로드 엑셀 · 업로드 체크표 · 확인 필요 목록</div>
+        </div>
+        <button class="btn next" id="bRun" onclick="bRun()" disabled>일괄 변환 →</button>
+      </div>
+      <div class="card-body" style="padding:0" id="bRes"></div>
+    </div>
+  </div>
+
+  <div id="single" class="hidden">
 
   <!-- STEP BAR -->
   <div class="steps">
@@ -386,11 +447,12 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
     </div>
   </div>
 
+  </div><!-- /single -->
 </main>
 
 <script>
 /* ===================== STATE ===================== */
-const S = { biz:'개인', tax:'과세', emp:'있음', thr:100000, files:[], taxFiles:[], taxRows:[], hol:[], closedDow:[0,6], rows:[] }; // closedDow: 정기 휴무 요일(0=일 ~ 6=토), 기본 토·일
+const S = { biz:'개인', tax:'과세', emp:'있음', thr:100000, files:[], taxFiles:[], taxRows:[], hol:[], closedDow:[0,6], rows:[], car:'있음', mart:null }; // closedDow: 정기 휴무 요일(0=일 ~ 6=토), 기본 토·일
 const DUP_DAY_TOL = 3; // 세금계산서 중복 판정 시 허용하는 날짜 차이(일)
 
 /* ===================== 계정 매핑 ===================== */
@@ -424,7 +486,7 @@ const ACCT_NAMES = {
   829:'사무용품비',830:'소모품비',831:'지급수수료',836:'잡비',
   511:'복리후생비(제)',512:'여비교통비(제)',513:'접대비(제)',
   521:'보험료(제)',522:'차량유지비(제)',530:'소모품비(제)',531:'지급수수료(제)',
-  253:'미지급금',101:'현금',103:'보통예금',933:'기부금',
+  253:'미지급금',101:'현금',103:'보통예금',933:'기부금',146:'상품',153:'원재료',
 };
 
 function mN(n){
@@ -479,14 +541,19 @@ const MED_종목=['약국','병원','의원','치과','한의원','의료','요�
 function incArr(arr,str){return arr.some(k=>str.includes(k));}
 function incArrI(arr,str){return arr.some(k=>str.toLowerCase().includes(k.toLowerCase()));}
 function isHoliday(dt){return S.hol.includes(dt);}
-// 법정공휴일·대체공휴일 (빨간날) — 2025~2026 내장
+// 법정공휴일·대체공휴일 (빨간날) — 2025~2027 내장
 const KR_HOLIDAYS=new Set([
   '2025-01-01','2025-01-27','2025-01-28','2025-01-29','2025-01-30','2025-03-01','2025-03-03',
   '2025-05-05','2025-05-06','2025-06-03','2025-06-06','2025-08-15','2025-10-03','2025-10-05',
   '2025-10-06','2025-10-07','2025-10-08','2025-10-09','2025-12-25',
-  '2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-01','2026-03-02','2026-05-05',
+  '2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-01','2026-03-02','2026-05-01','2026-05-05',
   '2026-05-24','2026-05-25','2026-06-03','2026-06-06','2026-07-17','2026-08-15','2026-08-17',
   '2026-09-24','2026-09-25','2026-09-26','2026-10-03','2026-10-05','2026-10-09','2026-12-25',
+  // 2027: 우주항공청 2027년 월력요항(2026.6.29.) 기준
+  '2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-01','2027-05-03',
+  '2027-05-05','2027-05-13','2027-06-06','2027-07-17','2027-07-19','2027-08-15','2027-08-16',
+  '2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-04','2027-10-09','2027-10-11',
+  '2027-12-25','2027-12-27',
 ]);
 // 정기 휴무 요일·등록 휴무일·법정공휴일(빨간날)이면 영업일이 아닌 것으로 판단
 function isWeekday(dt){
@@ -528,8 +595,8 @@ function classifyRow(row,dt,dup){
     else if(AMT>S.thr){code=813;note='식사('+fmtN(AMT)+'원>'+fmtN(S.thr)+'원)→기업업무추진비';}
     else{code=811;note='식사(영업일,'+fmtN(AMT)+'원)→복리후생비';}
   }
-  else if(incArr(PARK_종목,B)||incArrI(PARK_상호,G)){code=822;note='주차/통행료→차량유지비';}
-  else if(incArr(FUEL_종목,B)){code=822;note='주유→차량유지비';}
+  else if(incArr(PARK_종목,B)||incArrI(PARK_상호,G)){code=822;note='주차/통행료→차량유지비';if(S.car==='없음'){gonOver='불공제';rev=true;note='주차/통행료(차량 없음 업체)→불공제·확인';}}
+  else if(incArr(FUEL_종목,B)){code=822;note='주유→차량유지비';if(S.car==='없음'){gonOver='불공제';rev=true;note='주유(차량 없음 업체)→불공제·확인';}}
   else if(incArrI(TRANS_상호,G)||incArr(TRANS_업태,A)||incArr(TRANS_종목,B)){code=812;note='교통→여비교통비';}
   else if(incArr(TELECOM_업태,A)||incArr(TELECOM_종목,B)||incArrI(TELECOM_상호,G)){code=814;note='통신→통신비';}
   else if(incArr(INS_업태,A)||incArr(INS_종목,B)){code=821;note='보험→보험료';}
@@ -537,14 +604,15 @@ function classifyRow(row,dt,dup){
   else if(incArr(CONV_종목,B)){
     code=(C==='emp')?811:830;
     note='편의점→'+(C==='emp'?'복리후생비':'소모품비');
+    if(S.mart){code=S.mart;note='마트·식자재→'+S.mart+'(회사 상황표 지정)';}
   }
   else if(incArr(ONLINE_업태,A)){
     code=830;
     if(!wd){if(!isEx)gonOver='불공제';note='전자상거래(빨간날/휴무)→불공제·소모품비';}
     else{if(!isEx)gonOver='공제';note='전자상거래(영업일)→공제·소모품비';}
   }
-  else if(incArr(MED_종목,B)){
-    if(C==='emp'){code=811;note='의료/약국→복리후생비';}
+  else if(incArr(MED_종목,B)||incArr(MED_종목,G)){
+    if(C==='emp'){code=811;rev=true;note='의료/약국→복리후생비(업무관련성 확인)';}
     else{code=811;rev=true;note='의료/약국→복리후생비(업무관련성 검토)';}
   }
 
@@ -571,6 +639,7 @@ function classifyRow(row,dt,dup){
   if(hol){gong='불공제';reasons.push('휴무일 사용→불공제');}
   if(dup){gong='불공제';reasons.push('세금계산서 중복→불공제');}
   if(reasons.length)note=reasons.join(' / ')+(note?' ['+note+']':'');
+  if(S.tax==='겸영'&&gong==='공제'){rev=true;note='겸영(공통매입세액 안분 확인) '+note;}
 
   return{code,cCode,gong,note,rev,wd,hol,dup};
 }
@@ -785,7 +854,7 @@ async function rdHometax(f){
           '사업자등록번호':String(get(a,'가맹점사업자번호')||'').trim(),
           '공급가액':Number(String(get(a,'공급가액')).replace(/,/g,''))||0,
           '세액':Number(String(get(a,'세액')).replace(/,/g,''))||0,
-          '비과세':Number(String(get(a,'비과세')).replace(/,/g,''))||0,
+          '비과세':(Number(String(get(a,'비과세')).replace(/,/g,''))||0)||(Number(String(get(a,'봉사료')).replace(/,/g,''))||0),
           '합계':Number(String(get(a,'합계')).replace(/,/g,''))||0,
           '가맹점유형':String(get(a,'가맹점유형')||'').trim(),
           '비고':String(get(a,'비고')||'').trim(),
@@ -1049,6 +1118,293 @@ async function dlAll(){
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
+
+
+/* ===================== v5.0 일괄 모드 (TP 폴더 → 업체별 폴더) ===================== */
+const B={files:[],entries:[],prof:{},month:'',result:null};
+const PROF_KEY='cardwork_profiles_v5';
+const PROF_COLS=['코드','업체명','사업자번호','위하고상호','구분','과세유형','직원','차량','식대기준','마트식자재계정','업종','메모'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function loadProf(){try{const t=localStorage.getItem(PROF_KEY);if(t)B.prof=JSON.parse(t)||{};}catch(e){}}
+function saveProf(){try{localStorage.setItem(PROF_KEY,JSON.stringify(B.prof));}catch(e){}}
+function normName(s){return String(s||'').replace(/주식회사|\(주\)|（주）|㈜|\s/g,'').trim();}
+function defProf(code,name){return{code:code||'',name:name||'',bizno:'',wname:'',biz:'개인',tax:'과세',emp:'있음',car:'있음',thr:100000,mart:'',ind:'',memo:'',_new:true};}
+/* TP 파일명: 00686_라몬_사업용신용카드_20260701_20261031_20261215115337.xls */
+function parseTpName(fn){
+  const base=String(fn).replace(/^.*[\\/]/,'').replace(/\.(xlsx?|XLSX?)$/,'');
+  const m=base.match(/^(\d+)_(.+?)_사업용신용카드_(\d{8})_(\d{8})(?:_(\d+))?/);
+  if(m)return{code:m[1],name:m[2],from:m[3],to:m[4],stamp:m[5]||'',tp:true};
+  return{code:'',name:base,from:'',to:'',stamp:'',tp:false};
+}
+function num(v){return Number(String(v==null?'':v).replace(/,/g,''))||0;}
+/* 홈택스/TP 공통 시트 파싱 (헤더 행 자동 탐색, 총 사용금액 추출) */
+function parseCardAoa(aoa){
+  let hi=-1,total=null;
+  for(let i=0;i<Math.min(aoa.length,15);i++){
+    const t=(aoa[i]||[]).map(c=>String(c).trim());
+    const tt=t.find(x=>x.includes('총 사용금액'));
+    if(tt){const mm=tt.replace(/,/g,'').match(/-?\d+/);if(mm)total=Number(mm[0]);}
+    if(t.includes('승인일자')&&t.includes('가맹점명')){hi=i;break;}
+  }
+  if(hi<0)return{rows:[],total,ok:false};
+  const H=aoa[hi].map(c=>String(c).trim());
+  const col={};H.forEach((h,j)=>{if(h&&col[h]===undefined)col[h]=j;});
+  const get=(a,n)=>{const j=col[n];return j===undefined?'':a[j];};
+  const rows=[];
+  for(let i=hi+1;i<aoa.length;i++){
+    const a=aoa[i]||[];
+    const dt=normDate(get(a,'승인일자'));
+    const name=String(get(a,'가맹점명')||'').trim();
+    if(!dt||!name)continue;
+    rows.push({
+      _dt:dt,_co:cleanCo(get(a,'카드사')),_cardNo:String(get(a,'카드번호')||'').trim(),
+      '거래처':name,'업태':String(get(a,'업태')||'').trim(),'종목':String(get(a,'업종')||'').trim(),
+      '차변계정':'','대변계정':'','국세청':String(get(a,'공제여부결정')||'').trim(),
+      '사업자등록번호':String(get(a,'가맹점사업자번호')||'').trim(),
+      '공급가액':num(get(a,'공급가액')),'세액':num(get(a,'세액')),
+      '비과세':num(get(a,'비과세'))||num(get(a,'봉사료')),'합계':num(get(a,'합계')),
+      '가맹점유형':String(get(a,'가맹점유형')||'').trim(),'비고':String(get(a,'비고')||'').trim(),
+    });
+  }
+  return{rows,total,ok:true};
+}
+function mkOutRow(row,i){
+  const dt=row._dt;
+  const{code,cCode,gong,note,rev,wd,hol,dup}=classifyRow(row,dt,false);
+  return{
+    _i:i,'거래일자':dt,'거래처(가맹점명)':row['거래처'],'사업자번호':row['사업자등록번호'],
+    '품명':row['종목']||row['업태']||'','유형':HT_GUBUN[row['가맹점유형']]||'일반',
+    '공급가액':row['공급가액'],'세액':row['세액'],'봉사료':row['비과세'],'합계':row['합계'],
+    '차변계정코드':code||'','대변계정코드':cCode,'공제여부':gong,
+    '거래구분':(Number(row['합계'])<0?'취소':'승인'),
+    _G:row['거래처'],_A:row['업태'],_B:row['종목'],_co:row._co,_cardNo:row._cardNo,
+    _cardKey:(row._co+' '+row._cardNo).trim(),_bigo:row['비고'],
+    _note:note+(row['비고']?' · 국세청:'+row['비고']:''),
+    _rev:rev,_wd:wd,_hol:hol,_dup:dup,_amt:row['합계'],_tax:row['세액'],_acctName:ACCT_NAMES[code]||'',
+  };
+}
+/* 위하고 카드거래처명 형식: "삼성 [3901]" (카드사 약칭 + 카드번호 끝 4자리) */
+function cardLabel(co,no){
+  const short=String(co||'').replace(/카드/g,'').replace(/\s/g,'')||'카드';
+  const d=String(no||'').replace(/\D/g,'');
+  return short+' ['+(d.slice(-4)||'----')+']';
+}
+function monthLabel(ym){return ym?ym.slice(0,4)+'년 '+Number(ym.slice(5,7))+'월':'';}
+function profFor(e){
+  const k=e.code||('N:'+normName(e.name));
+  if(B.prof[k])return B.prof[k];
+  const byName=Object.values(B.prof).find(p=>normName(p.name)===normName(e.name));
+  if(byName)return byName;
+  B.prof[k]=defProf(e.code,e.name);return B.prof[k];
+}
+function applyProf(p){
+  S.biz=p.biz;S.tax=p.tax;S.emp=p.emp;S.thr=Number(p.thr)||100000;
+  S.car=p.car||'있음';S.mart=p.mart?Number(p.mart):null;S.hol=[];S.closedDow=[0,6];
+}
+/* 핵심: entries(파일별 파싱 결과) + 상황표 + 작업 월 → 업체별 카드 파일 */
+function batchConvert(entries,ym){
+  // 같은 업체 파일이 여러 개면 가장 최근에 받은 것만 사용
+  const pickd={};
+  for(const e of entries){
+    if(!e.ok)continue;
+    const k=e.code||('N:'+normName(e.name));
+    if(!pickd[k]||String(e.stamp)>String(pickd[k].stamp))pickd[k]=e;
+  }
+  const out=[];
+  for(const k of Object.keys(pickd).sort()){
+    const e=pickd[k],p=profFor(e);
+    applyProf(p);
+    const src=e.rows.filter(r=>!ym||r._dt.slice(0,7)===ym);
+    const rows=src.map((r,i)=>mkOutRow(r,i));
+    const keys=[...new Set(rows.map(r=>r._cardKey))].sort();
+    const prefix=safeName((p.name||e.name)+' '+monthLabel(ym));
+    const cards=keys.map(key=>{
+      const rs=rows.filter(r=>r._cardKey===key),g=rs.filter(r=>r['공제여부']==='공제');
+      const lab=cardLabel(rs[0]._co,rs[0]._cardNo);
+      return{key,label:lab,cardNo:rs[0]._cardNo,fname:safeName(prefix+' '+lab)+'.xlsx',rows:rs,
+        cnt:rs.length,sum:rs.reduce((s,r)=>s+r._amt,0),gcnt:g.length,gtax:g.reduce((s,r)=>s+r._tax,0)};
+    });
+    const fileSum=e.rows.reduce((s,r)=>s+r['합계'],0),fileEx=e.rows.reduce((s,r)=>s+r['비과세'],0); // 홈택스 '총 사용금액'은 비과세 제외 금액
+    const srcSum=src.reduce((s,r)=>s+r['합계'],0),outSum=cards.reduce((s,c)=>s+c.sum,0);
+    const outCnt=cards.reduce((s,c)=>s+c.cnt,0);
+    out.push({code:e.code,name:p.name||e.name,file:e.file,prof:p,rows,cards,
+      folder:safeName((e.code?e.code+'_':'')+(p.name||e.name)),
+      srcCnt:src.length,outCnt,srcSum,outSum,
+      totalHdr:e.total,fileSum,
+      okSplit:(src.length===outCnt&&srcSum===outSum),
+      okFile:(e.total==null||e.total===fileSum||e.total===fileSum-fileEx),
+      rev:rows.filter(r=>r._rev).length,
+      noBlank:rows.every(r=>r['차변계정코드']!==''&&r['차변계정코드']!=null)});
+  }
+  return out;
+}
+function cardWbRows(rs){
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rs.map(upRow),{header:UP_HEADERS}),'신용카드 매입');
+  return wb;
+}
+function batchSummaryWb(res,ym){
+  const chk=[],sumr=[],rev=[];
+  for(const c of res){
+    for(const k of c.cards)chk.push({'업체코드':c.code,'업체명':c.name,'폴더':c.folder,'파일명':k.fname,
+      '사업자번호':c.prof.bizno||'','위하고상호':c.prof.wname||'','카드사':k.rows[0]._co,'카드번호':k.cardNo,'카드표시':k.label,'건수':k.cnt,'합계금액':k.sum,'공제건수':k.gcnt,'불공제건수':k.cnt-k.gcnt,'공제세액':k.gtax,'업로드완료':''});
+    sumr.push({'업체코드':c.code,'업체명':c.name,'구분':c.prof.biz,'과세유형':c.prof.tax,'직원':c.prof.emp,'차량':c.prof.car,
+      '신규(상황표 미입력)':c.prof._new?'확인필요':'','카드수':c.cards.length,'건수':c.outCnt,'합계금액':c.outSum,
+      '공제건수':c.rows.filter(r=>r['공제여부']==='공제').length,
+      '공제세액':c.rows.filter(r=>r['공제여부']==='공제').reduce((s,r)=>s+r._tax,0),
+      '확인필요':c.rev,'분리검증':c.okSplit?'일치':'불일치','원본총액검증':c.okFile?'일치':'불일치',
+      '자료없음':c.outCnt===0?'해당 월 0건':''});
+    for(const r of c.rows.filter(r=>r._rev))rev.push({'업체명':c.name,'카드':cardLabel(r._co,r._cardNo),'거래일자':r['거래일자'],
+      '거래처(가맹점명)':r._G,'업태':r._A,'종목':r._B,'합계':r._amt,'차변계정':r['차변계정코드']+' '+(r._acctName||''),
+      '공제여부':r['공제여부'],'확인사유':r._note});
+  }
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(chk),'업로드체크표');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(sumr),'업체별요약');
+  if(rev.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rev),'확인필요');
+  return wb;
+}
+/* 결과 파일 목록: [{path:[폴더...,파일명], data:ArrayBuffer}] */
+function batchFiles(res,ym){
+  const root=safeName(monthLabel(ym)+' 위하고업로드');
+  const list=[];
+  for(const c of res)for(const k of c.cards)
+    list.push({path:[root,c.folder,k.fname],data:XLSX.write(cardWbRows(k.rows),{type:'array',bookType:'xlsx'})});
+  list.push({path:[root,safeName('00 '+monthLabel(ym)+' 전체요약_업로드체크표')+'.xlsx'],
+    data:XLSX.write(batchSummaryWb(res,ym),{type:'array',bookType:'xlsx'})});
+  return{root,list};
+}
+
+/* ---------- 일괄 모드 화면 ---------- */
+function setMode(m){
+  document.getElementById('batch').className=m==='batch'?'':'hidden';
+  document.getElementById('single').className=m==='single'?'':'hidden';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('sel',b.dataset.mode===m));
+}
+function readAoa(f){
+  return new Promise(res=>{
+    const r=new FileReader();
+    r.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array'});
+      res(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}));}catch(x){res([]);}};
+    r.readAsArrayBuffer(f);
+  });
+}
+async function bAdd(fs){
+  const arr=Array.from(fs).filter(f=>/\.xlsx?$/i.test(f.name)&&!/^~\$/.test(f.name));
+  document.getElementById('bInfo').textContent='읽는 중… ('+arr.length+'개)';
+  for(const f of arr){
+    const meta=parseTpName(f.name);
+    const p=parseCardAoa(await readAoa(f));
+    if(!p.ok)continue; // 카드 양식이 아닌 엑셀은 건너뜀
+    B.entries=B.entries.filter(e=>e.file!==f.name);
+    B.entries.push({file:f.name,...meta,rows:p.rows,total:p.total,ok:true});
+  }
+  B.entries.forEach(e=>profFor(e));
+  const cnt={};B.entries.forEach(e=>e.rows.forEach(r=>{const k=r._dt.slice(0,7);cnt[k]=(cnt[k]||0)+1;}));
+  const months=Object.keys(cnt).sort();
+  const now=new Date();const pm=new Date(now.getFullYear(),now.getMonth()-1,1);
+  const prev=pm.getFullYear()+'-'+String(pm.getMonth()+1).padStart(2,'0');
+  if(!B.month||!cnt[B.month])B.month=cnt[prev]?prev:(months[months.length-1]||'');
+  document.getElementById('bMonth').innerHTML=months.map(m=>`<option value="${m}" ${m===B.month?'selected':''}>${monthLabel(m)} (${fmtN(cnt[m])}건)</option>`).join('');
+  const nCo=new Set(B.entries.map(e=>e.code||e.name)).size;
+  document.getElementById('bInfo').textContent=B.entries.length?`카드 엑셀 ${B.entries.length}개 · 업체 ${nCo}곳 읽음`:'카드 엑셀을 찾지 못했습니다 (헤더에 승인일자·가맹점명이 있어야 합니다)';
+  renderProf();
+  document.getElementById('bRun').disabled=!B.entries.length;
+}
+function bClear(){B.entries=[];B.result=null;document.getElementById('bInfo').textContent='';document.getElementById('bMonth').innerHTML='';
+  document.getElementById('bRes').innerHTML='';document.getElementById('bRun').disabled=true;renderProf();}
+function profKeys(){
+  const used=new Set(B.entries.map(e=>{const p=profFor(e);return Object.keys(B.prof).find(k=>B.prof[k]===p);}));
+  return Object.keys(B.prof).sort((a,b)=>(used.has(b)-used.has(a))||a.localeCompare(b));
+}
+function setP(k,f,v){const p=B.prof[k];if(!p)return;p[f]=(f==='thr')?Number(v):v;delete p._new;saveProf();
+  const tr=document.getElementById('pr_'+k);if(tr)tr.classList.remove('rev');}
+function renderProf(){
+  const keys=profKeys();
+  const sel=(k,f,cur,opts)=>`<select onchange="setP('${esc(k)}','${f}',this.value)">${opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${t}</option>`;}).join('')}</select>`;
+  document.getElementById('bProf').innerHTML=keys.length?`<table><thead><tr><th>코드</th><th>업체명(TP)</th><th>사업자번호</th><th>위하고 상호</th><th>구분</th><th>과세유형</th><th>4대보험 직원</th><th>차량</th><th>식대 기준</th><th>마트·식자재 계정</th><th>업종/메모</th></tr></thead><tbody>${
+    keys.map(k=>{const p=B.prof[k];return`<tr id="pr_${esc(k)}" class="${p._new?'rev':''}"><td class="mono">${esc(p.code)}</td>
+      <td><input value="${esc(p.name)}" onchange="setP('${esc(k)}','name',this.value)" style="width:110px"></td>
+      <td><input value="${esc(p.bizno||'')}" placeholder="000-00-00000" onchange="setP('${esc(k)}','bizno',this.value)" style="width:105px"></td>
+      <td><input value="${esc(p.wname||'')}" onchange="setP('${esc(k)}','wname',this.value)" style="width:150px"></td>
+      <td>${sel(k,'biz',p.biz,['개인','법인'])}</td><td>${sel(k,'tax',p.tax,['과세','면세','겸영'])}</td>
+      <td>${sel(k,'emp',p.emp,['있음','없음'])}</td><td>${sel(k,'car',p.car,['있음','없음'])}</td>
+      <td>${sel(k,'thr',p.thr,[[50000,'5만 초과'],[100000,'10만 초과'],[150000,'15만 초과'],[200000,'20만 초과']])}</td>
+      <td>${sel(k,'mart',p.mart,[['','기본 규칙'],['153','153 원재료'],['146','146 상품'],['830','830 소모품비'],['811','811 복리후생비']])}</td>
+      <td><input value="${esc(p.ind)}" onchange="setP('${esc(k)}','ind',this.value)" style="width:140px"></td></tr>`;}).join('')
+  }</tbody></table>`:'<div style="padding:14px;font-size:13px;color:var(--gray400)">폴더를 선택하면 업체 목록이 나옵니다. 노란 줄은 아직 확인하지 않은 신규 업체입니다.</div>';
+}
+function profExport(){
+  const rows=Object.values(B.prof).map(p=>({'코드':p.code,'업체명':p.name,'사업자번호':p.bizno||'','위하고상호':p.wname||'','구분':p.biz,'과세유형':p.tax,'직원':p.emp,'차량':p.car,
+    '식대기준':p.thr,'마트식자재계정':p.mart,'업종':p.ind,'메모':p.memo||''}));
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows,{header:PROF_COLS}),'회사상황표');
+  XLSX.writeFile(wb,'회사상황표.xlsx');
+}
+function profRowsToMap(rows){
+  let n=0;
+  for(const r of rows){
+    const code=String(r['코드']==null?'':r['코드']).trim(),name=String(r['업체명']||r['상호']||r['회사명']||'').trim();
+    if(!code&&!name)continue;
+    const yn=v=>/없|무|N|X|^0$/i.test(String(v))?'없음':'있음';
+    const k=code||('N:'+normName(name));
+    B.prof[k]={code,name,bizno:String(r['사업자번호']||r['사업자등록번호']||'').trim(),wname:String(r['위하고상호']||'').trim(),
+      biz:/법인/.test(String(r['구분']))?'법인':'개인',
+      tax:/겸/.test(String(r['과세유형']))?'겸영':(/면세/.test(String(r['과세유형']))?'면세':'과세'),
+      emp:yn(r['직원']===undefined?r['4대직원']:r['직원']),car:yn(r['차량']),
+      thr:Number(r['식대기준'])||100000,mart:String(r['마트식자재계정']||'').replace(/\D/g,''),
+      ind:String(r['업종']||''),memo:String(r['메모']||'')};
+    n++;
+  }
+  return n;
+}
+async function profImport(f){
+  if(!f)return;
+  const aoa=await readAoa(f);if(!aoa.length){alert('상황표를 읽지 못했습니다.');return;}
+  const H=aoa[0].map(c=>String(c).trim());
+  const rows=aoa.slice(1).map(a=>{const o={};H.forEach((h,j)=>o[h]=a[j]);return o;});
+  const n=profRowsToMap(rows);saveProf();renderProf();alert('회사 상황표 '+n+'곳을 불러왔습니다.');
+}
+function bRun(){
+  B.month=document.getElementById('bMonth').value;
+  B.result=batchConvert(B.entries,B.month);
+  const R=B.result,bad=R.filter(c=>!c.okSplit||!c.okFile||!c.noBlank);
+  document.getElementById('bRes').innerHTML=`
+    <div class="notice" style="margin:14px"><span class="notice-icon">${bad.length?'⚠️':'✅'}</span><span><b>${monthLabel(B.month)}</b> · 업체 ${R.length}곳 · 카드 파일 ${R.reduce((s,c)=>s+c.cards.length,0)}개 · ${fmtN(R.reduce((s,c)=>s+c.outCnt,0))}건 · 확인 필요 ${fmtN(R.reduce((s,c)=>s+c.rev,0))}건${bad.length?' · <b>검증 불일치 '+bad.length+'곳</b>':' · 건수·금액 검증 전부 일치'}</span></div>
+    <div class="table-wrap" style="margin:0 14px 14px"><table><thead><tr><th>코드</th><th>업체명</th><th>카드</th><th>건수</th><th>합계</th><th>공제</th><th>확인 필요</th><th>검증</th></tr></thead><tbody>${
+      R.map(c=>`<tr class="${(c.prof._new||c.outCnt===0)?'rev':''}"><td class="mono">${esc(c.code)}</td><td>${esc(c.name)}${c.prof._new?' <span class="chip r">상황표 미확인</span>':''}</td>
+        <td>${c.cards.map(k=>esc(k.label)+' '+k.cnt+'건').join('<br>')||'해당 월 0건'}</td><td>${fmtN(c.outCnt)}</td><td>${fmtN(c.outSum)}</td>
+        <td>${fmtN(c.rows.filter(r=>r['공제여부']==='공제').length)}</td><td>${fmtN(c.rev)}</td>
+        <td>${(c.okSplit&&c.okFile&&c.noBlank)?'일치':'<b style="color:var(--red)">불일치</b>'}</td></tr>`).join('')
+    }</tbody></table></div>
+    <div class="btn-row" style="margin:0 14px 14px"><button class="btn dl dl-big" onclick="bZip()">📦 업체별 폴더 ZIP 다운로드</button>
+    ${window.showDirectoryPicker?'<button class="btn next" onclick="bSaveDir()">📁 PC 폴더에 바로 저장</button>':''}</div>`;
+}
+async function bZip(){
+  if(!B.result)return;
+  const{root,list}=batchFiles(B.result,B.month);
+  const zip=new JSZip();
+  for(const f of list)zip.file(f.path.join('/'),f.data);
+  const blob=await zip.generateAsync({type:'blob'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=root+'.zip';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+async function bSaveDir(){
+  if(!B.result)return;
+  try{
+    const base=await window.showDirectoryPicker({mode:'readwrite'});
+    const{root,list}=batchFiles(B.result,B.month);
+    for(const f of list){
+      let d=base;
+      for(const seg of f.path.slice(0,-1))d=await d.getDirectoryHandle(seg,{create:true});
+      const h=await d.getFileHandle(f.path[f.path.length-1],{create:true});
+      const w=await h.createWritable();await w.write(f.data);await w.close();
+    }
+    alert('"'+root+'" 폴더에 '+list.length+'개 파일을 저장했습니다.');
+  }catch(e){if(e&&e.name!=='AbortError')alert('폴더 저장에 실패했습니다. ZIP 다운로드를 이용해 주세요.\n'+(e.message||e));}
+}
+loadProf();
+if(typeof document!=='undefined'&&document.getElementById('bProf')){renderProf();setMode('batch');}
 
 /* ===================== INIT ===================== */
 renderDow();
