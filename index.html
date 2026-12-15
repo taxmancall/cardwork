@@ -194,7 +194,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.1 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.2 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
@@ -253,6 +253,23 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         <button class="btn next" id="bRun" onclick="bRun()" disabled>일괄 변환 →</button>
       </div>
       <div class="card-body" style="padding:0" id="bRes"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon blue">⬆️</div>
+        <div style="flex:1">
+          <div class="card-title">④ 위하고 업로드 도우미 (PC 프로그램 · 시험판 v0.2)</div>
+          <div class="card-sub">변환한 업체별 폴더를 위하고에 올려 주는 프로그램 · 전표상태 "확정가능"까지만 진행, 전표 전송은 하지 않음</div>
+        </div>
+        <a class="btn dl" href="dl-7c41e9b2/wehago-upload-helper-v0.2.zip" download="위하고업로드 도우미_v0.2.zip" style="text-decoration:none">⬇ 내려받기</a>
+      </div>
+      <div class="card-body" style="font-size:13px;line-height:1.8;color:var(--gray700)">
+        1. 업로드할 PC에 Python을 설치합니다 (python.org → 설치 첫 화면에서 "Add python.exe to PATH" 체크).<br>
+        2. 내려받은 ZIP의 압축을 풀고 <b>1_설치.bat</b>을 실행합니다.<br>
+        3. 처음 한 번은 <b>2_화면탐색.bat</b>으로 화면 구조를 저장합니다 (업로드 없음).<br>
+        4. <b>3_업로드.bat</b>을 실행하고 위에서 저장한 "YYYY년 M월 위하고업로드" 폴더 경로를 넣습니다.<br>
+        <span style="color:var(--gray400)">※ 회사 상황표에 사업자번호 또는 위하고 상호가 있어야 업체를 찾습니다. 불러오기 방법은 항상 "삭제하지 않고 추가로 반영"입니다.</span>
+      </div>
     </div>
   </div>
 
