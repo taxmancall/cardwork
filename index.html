@@ -194,7 +194,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.3 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.4 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
@@ -207,6 +207,32 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
 
   <!-- ===================== 일괄 모드 ===================== -->
   <div id="batch">
+    <div class="card">
+      <div class="card-header" style="cursor:pointer" onclick="var b=document.getElementById('guideBody');b.classList.toggle('hidden')">
+        <div class="card-header-icon green">📋</div>
+        <div style="flex:1">
+          <div class="card-title">작업 순서 안내</div>
+          <div class="card-sub">매월 16일 작업 순서와 처음 한 번 하는 준비 · 눌러서 접기/펴기</div>
+        </div>
+      </div>
+      <div class="card-body" id="guideBody" style="font-size:13px;line-height:1.85;color:var(--gray700)">
+        <div style="font-weight:600;color:var(--navy);margin-bottom:4px">매월 16일 (홈택스 자료가 15일경 열린 뒤)</div>
+        <b>1. TP</b> — 전 업체의 전월 사업용신용카드 엑셀을 정해진 폴더에 내려받습니다.<br>
+        <b>2. 이 화면 ①</b> — "폴더 선택"으로 TP 저장 폴더를 고르고 작업 월을 확인합니다.<br>
+        <b>3. 이 화면 ②</b> — 회사 상황표를 "엑셀 불러오기"로 읽습니다. 노란 줄(신규 업체)은 사업자번호·위하고 상호·과세유형·직원·차량을 채웁니다.<br>
+        <b>4. 이 화면 ③</b> — "일괄 변환"을 누르고 검증이 전부 "일치"인지 봅니다. ZIP 또는 PC 폴더로 저장합니다.<br>
+        <b>5. 확인</b> — 저장된 "00 … 전체요약_업로드체크표.xlsx"의 [확인필요] 시트를 보고 필요한 건을 고칩니다.<br>
+        <b>6. 위하고 업로드</b> — 업로드 도우미(④)를 실행하거나 직접 올립니다. 불러오기 방법은 "삭제하지 않고 추가로 반영".<br>
+        <b>7. 위하고</b> — 하단 합계의 매입(공제)·일반(불공제) 건수를 체크표와 대조한 뒤 전표 전송은 직접 합니다.<br>
+        <div style="font-weight:600;color:var(--navy);margin:12px 0 4px">처음 한 번 (업로드할 PC에서)</div>
+        <b>가.</b> Python 설치 — ④의 "Python 설치 파일 바로 받기" → 첫 화면 맨 아래 "Add python.exe to PATH" 체크 → Install Now.<br>
+        <b>나.</b> ④의 "내려받기"로 업로드 도우미 ZIP을 받아 압축을 풉니다 (ZIP 안에서 바로 실행하지 않습니다).<br>
+        <b>다.</b> 폴더 안의 <b>1_설치.bat</b> 실행 → "설치가 끝났습니다"가 나올 때까지 기다립니다.<br>
+        <b>라.</b> <b>2_화면탐색.bat</b> 실행 → 새로 열린 크롬에서 위하고 로그인 → 안내되는 장면마다 Enter (업로드 없음) → 생긴 logs 폴더를 전달합니다.<br>
+        <b>마.</b> 이후에는 <b>3_업로드.bat</b> 실행 → 4번에서 저장한 "YYYY년 M월 위하고업로드" 폴더 경로를 붙여넣습니다.<br>
+        <span style="color:var(--gray400)">※ 회사 상황표 엑셀, TP 카드 엑셀, 변환 결과 폴더, 도우미의 chrome_profile·logs 폴더는 외부에 올리거나 보내지 않습니다.</span>
+      </div>
+    </div>
     <div class="card">
       <div class="card-header">
         <div class="card-header-icon blue">📂</div>
