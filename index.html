@@ -229,7 +229,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.24 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.25 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
@@ -1519,7 +1519,9 @@ async function profImport(f){
 function bRun(){
   B.month=document.getElementById('bMonth').value;
   if(!B.off)B.off=new Set();
-  const ents=B.entries.filter(e=>!B.off.has(profKeyOf(e)));
+  // 표에 보이고(작업 월 자료 있음) 체크된 업체만 변환 — 자료 없는 업체·체크 끈 업체는 결과에 넣지 않음
+  const usedNow=usedProfKeys();
+  const ents=B.entries.filter(e=>{const k=profKeyOf(e);return usedNow.has(k)&&!B.off.has(k);});
   if(!ents.length){alert('변환할 업체가 선택되지 않았습니다. 업체 표 맨 왼쪽 체크를 확인해 주세요.');return;}
   B.result=batchConvert(ents,B.month);
   const R=B.result,bad=R.filter(c=>!c.okSplit||!c.okFile||!c.noBlank);
