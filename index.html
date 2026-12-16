@@ -319,7 +319,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         <div class="card-header-icon green">📋</div>
         <div style="flex:1">
           <div class="card-title">이번 달 자료 있는 업체 상황</div>
-          <div class="card-sub">여기서 고친 내용은 바로 저장됩니다 · 위하고 상호는 위하고에 등록된 그대로(띄어쓰기 포함) 적습니다</div>
+          <div class="card-sub">맨 왼쪽 체크를 끄면 그 업체는 변환·업로드에서 빠집니다 · 여기서 고친 내용은 바로 저장됩니다 · 위하고 상호는 위하고에 등록된 그대로(띄어쓰기 포함) 적습니다</div>
         </div>
       </div>
       <div class="card-body" style="padding:0"><div class="table-wrap" id="bProf"></div></div>
@@ -1454,6 +1454,10 @@ function profKeys(all){
   const ks=Object.keys(B.prof).sort((a,b)=>(used.has(b)-used.has(a))||a.localeCompare(b));
   return all?ks:ks.filter(k=>used.has(k));
 }
+/* 변환·업로드할 업체 선택: 체크를 끈 업체(B.off)는 일괄 변환에서 제외. 새로고침하면 전부 선택으로 돌아감 */
+function profKeyOf(e){const p=profFor(e);return Object.keys(B.prof).find(k=>B.prof[k]===p);}
+function togSel(k,on){if(!B.off)B.off=new Set();on?B.off.delete(k):B.off.add(k);renderProf();}
+function togSelAll(on){if(!B.off)B.off=new Set();for(const k of usedProfKeys())on?B.off.delete(k):B.off.add(k);renderProf();}
 function setP(k,f,v){const p=B.prof[k];if(!p)return;p[f]=(f==='thr')?Number(v):v;delete p._new;saveProf();
   const tr=document.getElementById('pr_'+k);if(tr)tr.classList.remove('rev');}
 function renderProf(){
@@ -1461,12 +1465,14 @@ function renderProf(){
   const keys=profKeys(all);
   const total=Object.keys(B.prof).length,nUsed=usedProfKeys().size;
   const nNew=[...usedProfKeys()].filter(k=>B.prof[k]&&B.prof[k]._new).length;
+  if(!B.off)B.off=new Set();
+  const usedK=usedProfKeys(),nSel=[...usedK].filter(k=>!B.off.has(k)).length;
   const info=document.getElementById('bProfInfo');
-  if(info)info.innerHTML=total?`상황표 <b>${total}</b>곳 저장됨`+(B.entries.length?` · 이번 달 자료 있는 업체 <b>${nUsed}</b>곳`+(nNew?` · <span style="color:var(--amber,#b45309)">신규(노란 줄) ${nNew}곳</span>`:''):' · 아래에서 폴더를 지정하세요')
+  if(info)info.innerHTML=total?`상황표 <b>${total}</b>곳 저장됨`+(B.entries.length?` · 이번 달 자료 있는 업체 <b>${nUsed}</b>곳 · <b style="color:var(--green)">변환 대상 ${nSel}곳 선택</b>`+(nNew?` · <span style="color:var(--amber,#b45309)">신규(노란 줄) ${nNew}곳</span>`:''):' · 아래에서 폴더를 지정하세요')
     :'저장된 상황표가 없습니다. 오른쪽 "엑셀 불러오기"로 먼저 올려 주세요.';
   const sel=(k,f,cur,opts)=>`<select onchange="setP('${esc(k)}','${f}',this.value)">${opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${t}</option>`;}).join('')}</select>`;
-  document.getElementById('bProf').innerHTML=keys.length?`<table><thead><tr><th>코드</th><th>업체명(TP)</th><th>사업자번호</th><th>위하고 상호</th><th>구분</th><th>과세유형</th><th>4대보험 직원</th><th>차량(주유·주차)</th><th>식대 기준</th><th>마트·식자재 계정</th><th>업종/메모</th></tr></thead><tbody>${
-    keys.map(k=>{const p=B.prof[k];return`<tr id="pr_${esc(k)}" class="${p._new?'rev':''}"><td class="mono">${esc(p.code)}</td>
+  document.getElementById('bProf').innerHTML=keys.length?`<table><thead><tr><th style="text-align:center"><input type="checkbox" title="전체 선택/해제" ${nSel&&nSel===usedK.size?'checked':''} onchange="togSelAll(this.checked)"></th><th>코드</th><th>업체명(TP)</th><th>사업자번호</th><th>위하고 상호</th><th>구분</th><th>과세유형</th><th>4대보험 직원</th><th>차량(주유·주차)</th><th>식대 기준</th><th>마트·식자재 계정</th><th>업종/메모</th></tr></thead><tbody>${
+    keys.map(k=>{const p=B.prof[k];const u=usedK.has(k),on=u&&!B.off.has(k);return`<tr id="pr_${esc(k)}" class="${p._new?'rev':''}" style="${on?'':'opacity:.45'}"><td style="text-align:center"><input type="checkbox" ${on?'checked':''} ${u?'':'disabled title="이번 달 자료 없음"'} onchange="togSel('${esc(k)}',this.checked)"></td><td class="mono">${esc(p.code)}</td>
       <td><input value="${esc(p.name)}" onchange="setP('${esc(k)}','name',this.value)" style="width:110px"></td>
       <td><input value="${esc(p.bizno||'')}" placeholder="000-00-00000" onchange="setP('${esc(k)}','bizno',this.value)" style="width:105px"></td>
       <td><input value="${esc(p.wname||'')}" onchange="setP('${esc(k)}','wname',this.value)" style="width:150px"></td>
@@ -1512,7 +1518,10 @@ async function profImport(f){
 }
 function bRun(){
   B.month=document.getElementById('bMonth').value;
-  B.result=batchConvert(B.entries,B.month);
+  if(!B.off)B.off=new Set();
+  const ents=B.entries.filter(e=>!B.off.has(profKeyOf(e)));
+  if(!ents.length){alert('변환할 업체가 선택되지 않았습니다. 업체 표 맨 왼쪽 체크를 확인해 주세요.');return;}
+  B.result=batchConvert(ents,B.month);
   const R=B.result,bad=R.filter(c=>!c.okSplit||!c.okFile||!c.noBlank);
   document.getElementById('bRes').innerHTML=`
     <div class="notice" style="margin:14px"><span class="notice-icon">${bad.length?'⚠️':'✅'}</span><span><b>${monthLabel(B.month)}</b> · 업체 ${R.length}곳 · 카드 파일 ${R.reduce((s,c)=>s+c.cards.length,0)}개 · ${fmtN(R.reduce((s,c)=>s+c.outCnt,0))}건 · 확인 필요 ${fmtN(R.reduce((s,c)=>s+c.rev,0))}건${bad.length?' · <b>검증 불일치 '+bad.length+'곳</b>':' · 건수·금액 검증 전부 일치'}</span></div>
