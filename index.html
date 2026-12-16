@@ -229,7 +229,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
       <div class="app-logo-sub">TP·홈택스 카드 자료 → 위하고 업로드 양식</div>
     </div>
   </div>
-  <div class="header-badge">v5.26 · TP 폴더 일괄 · 홈택스 입력</div>
+  <div class="header-badge">v5.27 · TP 폴더 일괄 · 홈택스 입력</div>
 </header>
 
 <main class="main">
@@ -260,7 +260,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
           <div class="fs-t">일괄 변환</div><div class="fs-d">검증 "일치" 확인 → 폴더 저장 → 확인필요 검토</div></div>
         <div class="fs m"><div class="fs-h"><div class="fs-n">6</div><span class="fs-tag">매월</span></div>
           <div class="fs-t">위하고 로그인 · 업로드</div><div class="fs-d">아래 버튼 또는 바탕화면 "위하고 업로드" 아이콘 → 5번에서 받은 ZIP을 자동으로 찾음 → Enter → 새로 열린 크롬에서 위하고 로그인 → Enter → "확정가능"까지 자동 · 미등록 카드는 건너뛰고 끝에 안내</div>
-          <a class="fb" href="cardwork-upload://run">▶ 업로드 실행</a></div>
+          <a class="fb" href="cardwork-upload://run" onclick="runHint()">▶ 업로드 실행</a></div>
         <div class="fs end"><div class="fs-h"><div class="fs-n">✓</div><span class="fs-tag">직원</span></div>
           <div class="fs-t">확인 후 전표 전송</div><div class="fs-d">매입(공제)·일반(불공제) 건수 대조 후 직접 전송</div></div>
       </div>
@@ -362,7 +362,7 @@ tbody td{padding:9px 12px;border-bottom:0.5px solid var(--gray100);color:var(--g
         <span style="color:var(--amber)">　⚠ "[멈춤]"이 나오면 그 화면을 사진 찍어 세무사님께 보냅니다. (파이썬이 없거나 인터넷이 막힌 경우)</span><br>
         <span style="color:var(--gray400)">※ 크롬이 설치된 PC여야 합니다. 도우미 폴더를 다른 곳으로 옮겼으면 1_설치.bat을 한 번 더 실행합니다. v0.9를 이미 설치한 PC는 다시 설치하지 않아도 됩니다(v0.9.1·v0.9.2는 안내 문구·주석만 바뀜). 2_화면탐색.bat은 세무사님이 요청할 때만 씁니다.</span><br>
         <div style="font-weight:600;color:var(--navy);margin-top:10px">6. 위하고 로그인 · 업로드 (업로드 도우미 실행)</div>
-        ① <a class="btn-opt" href="cardwork-upload://run" style="text-decoration:none;padding:3px 10px;font-size:12px">▶ 업로드 실행</a> 을 누릅니다. 크롬이 "…을(를) 여시겠습니까?"라고 물으면 <b>열기</b>를 누릅니다. 버튼이 반응하지 않으면 바탕화면의 <b>"위하고 업로드"</b> 아이콘(또는 도우미 폴더의 3_업로드.bat)을 더블클릭합니다.<br>
+        ① <a class="btn-opt" href="cardwork-upload://run" onclick="runHint()" style="text-decoration:none;padding:3px 10px;font-size:12px">▶ 업로드 실행</a> 을 누릅니다. 크롬이 "…을(를) 여시겠습니까?"라고 물으면 <b>열기</b>를 누릅니다. 버튼이 반응하지 않으면 바탕화면의 <b>"위하고 업로드"</b> 아이콘(또는 도우미 폴더의 3_업로드.bat)을 더블클릭합니다.<br>
         ② 다운로드 폴더에서 가장 최근 "…위하고업로드" ZIP/폴더를 찾아 보여 줍니다. 맞으면 <b>Enter</b>만 누릅니다(ZIP은 자동으로 풀림). 다른 것을 고르려면 n → 선택 창에서 고릅니다. ZIP을 3_업로드.bat 위에 끌어다 놓아도 됩니다.<br>
         ③ <b>새로 열린 전용 크롬 창</b>에서 위하고에 로그인 → 검은 창에서 Enter. 위하고 로그인은 여기서 한 번만 합니다. (평소 쓰는 크롬에서 미리 로그인할 필요 없음)<br>
         ④ 업체별·카드별로 멈추지 않고 일괄 업로드합니다(카드거래처는 카드번호로 자동 선택). <b>위하고에 등록되지 않은 카드는 그 카드만 건너뛰고</b>, 끝나면 검은 창과 "카드미등록_안내.txt"에 업체·카드번호 목록이 나옵니다. 위하고에 카드를 등록한 뒤 다시 실행하면 그 카드들만 이어서 올라갑니다. "결제 계정 및 거래처등록" 창이 뜰 때만 멈추니, 각 줄의 결제 계정이 <b>253 미지급금</b>인지 확인하고 Code에 카드거래처를 넣고 [확인] → 검은 창에서 Enter를 누릅니다.<br>
@@ -1567,6 +1567,14 @@ renderDow();
 renderHol();
 updateRules();
 </script>
+<div id="runHint" style="display:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:950;max-width:560px;width:calc(100% - 40px);background:#fff;border:1.5px solid var(--green);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:14px 16px;font-size:13px;line-height:1.8;color:var(--gray700)">
+  <div style="font-weight:700;color:var(--navy);margin-bottom:4px">업로드 실행을 눌렀습니다</div>
+  ① 크롬이 "…을(를) 여시겠습니까?"라고 물으면 <b>열기</b> → 검은 창이 뜹니다.<br>
+  ② <b>아무 반응이 없으면</b> 이 PC에 도우미 설치가 안 된 것입니다. 2번에서 도우미를 받아 압축을 풀고 <b>1_설치.bat</b>을 한 번 실행한 뒤 다시 누르세요.<br>
+  ③ 급하면 도우미 폴더의 <b>3_업로드.bat</b>을 직접 더블클릭해도 같습니다.
+  <div style="text-align:right;margin-top:6px"><button type="button" class="btn-opt" onclick="document.getElementById('runHint').style.display='none'" style="padding:3px 12px;font-size:12px">닫기</button></div>
+</div>
+<script>function runHint(){var h=document.getElementById('runHint');if(h)h.style.display='block';}</script>
 <button id="toTop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로"
   style="position:fixed;right:22px;bottom:22px;z-index:900;display:none;align-items:center;gap:6px;padding:10px 16px;border:none;border-radius:999px;background:var(--green);color:#fff;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22)">▲ 맨 위로</button>
 <script>
